@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ISOCHRONE — Manufacture Horlogère · Vallée de Joux</title>
+<meta name="description" content="ISOCHRONE. Manufacture horlogère, Vallée de Joux. Nothing is harder than the same.">
+<meta name="theme-color" content="#08090B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308090B'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='none' stroke='%236D97DE' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2.1' fill='%23A3243B'/%3E%3Cpath d='M16 6.5v3M16 22.5v3M6.5 16h3M22.5 16h3' stroke='%23E6E3DB' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================================
+   ISOCHRONE — Manufacture Horlogère
+   One page. Two grounds: VOID (black) and PAPER (technical stock).
+   The register crosses between them; every mark on the page follows.
+   Everything below runs from disk (file://) — no fetch, no canvas pixel reads,
+   no external SVG masks. Photography is local. Fonts come off the Google CDN
+   with real fallbacks.
+   ========================================================================== */
+
+/* ---------- 1 · TOKENS ---------------------------------------------------- */
+:root{
+  /* grounds */
+  --void:#08090B;    --void-2:#0E1013;  --void-3:#171A20;
+  --paper:#E4E1D8;   --paper-2:#F1EFE9; --paper-3:#D3CEC2;
+  --ink:#0A0B0D;
+
+  /* metals & jewels — the only colour this brand owns */
+  --steel:#98A1AE;   --steel-d:#59616D; --steel-l:#C8CDD5;
+  --bleu:#2B4C9B;    --bleu-l:#6D97DE;  --bleu-d:#16295A;
+  --ruby:#A3243B;    --ruby-l:#D2506A;
+  --gilt:#B08A4E;
+
+  /* live register — rewritten by the ground observer */
+  --fg:#E4E1D8;      --fg-dim:rgba(228,225,216,.52); --hair:rgba(228,225,216,.16);
+  --bg:#08090B;      --accent:#6D97DE;
+
+  --serif:"Bodoni Moda","Didot","Bodoni MT","Times New Roman",serif;
+  --sans:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+
+  /* the label register: tracked caps sans — never a monospace */
+  --label-size:.66rem; --label-track:.24em;
+
+  --ez:cubic-bezier(.22,.61,.36,1);
+  --ez-io:cubic-bezier(.65,.02,.28,1);
+  --gut:clamp(20px,4.4vw,72px);
+  --rule:1px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--void); color:var(--fg);
+  font-family:var(--sans); font-size:16px; line-height:1.5;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+  transition:background-color .7s var(--ez), color .7s var(--ez);
+}
+img{max-width:100%; display:block}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+::selection{background:var(--bleu); color:#fff}
+
+/* ---------- 2 · TYPE REGISTERS -------------------------------------------- */
+.lbl{
+  font-family:var(--sans); font-size:var(--label-size); font-weight:600;
+  letter-spacing:var(--label-track); text-transform:uppercase;
+  color:var(--fg-dim);
+}
+.lbl--a{color:var(--accent)}
+.folio{font-family:var(--sans); font-size:.62rem; font-weight:600; letter-spacing:.2em;
+  font-variant-numeric:tabular-nums; color:var(--fg-dim)}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+.dsp{
+  font-family:var(--serif); font-weight:400; font-optical-sizing:auto;
+  line-height:.94; letter-spacing:-.018em; margin:0;
+  font-size:clamp(2.6rem,7.6vw,8.4rem);
+}
+.dsp--xl{font-size:clamp(3.2rem,12vw,13rem); line-height:.86; letter-spacing:-.03em}
+.dsp--s{font-size:clamp(1.9rem,4.2vw,3.6rem); line-height:1.02}
+.dsp em{font-style:italic}
+
+.lede{
+  font-family:var(--serif); font-weight:400; font-size:clamp(1.05rem,1.75vw,1.5rem);
+  line-height:1.5; letter-spacing:.002em; color:var(--fg); max-width:38ch;
+}
+.body{font-size:clamp(.9rem,1.02vw,1rem); line-height:1.68; color:var(--fg-dim); max-width:44ch}
+.body strong{color:var(--fg); font-weight:500}
+
+/* ---------- 3 · GROUND SYSTEM --------------------------------------------- */
+/* Every section declares its own background in CSS. Never let a chapter
+   depend on JS to have a ground — that is how a page ends up white. */
+section{position:relative}
+[data-ground="void"]{ background:var(--void); color:var(--fg) }
+[data-ground="paper"]{ background:var(--paper); color:var(--ink) }
+[data-ground="void"]{
+  --fg:#E4E1D8; --fg-dim:rgba(228,225,216,.52); --hair:rgba(228,225,216,.15);
+  --accent:#6D97DE; --bg:#08090B;
+}
+[data-ground="paper"]{
+  --fg:#0A0B0D; --fg-dim:rgba(10,11,13,.56); --hair:rgba(10,11,13,.18);
+  --accent:#2B4C9B; --bg:#E4E1D8;
+}
+
+/* the technical paper is not flat: a faint engineer's grid lives in it */
+[data-ground="paper"]::before{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    linear-gradient(rgba(10,11,13,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10,11,13,.045) 1px, transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(120% 90% at 50% 40%, #000 30%, transparent 78%);
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 40%, #000 30%, transparent 78%);
+}
+[data-ground="paper"] > *{position:relative; z-index:1}
+
+.wrap{ width:100%; max-width:1680px; margin-inline:auto; padding-inline:var(--gut) }
+
+/* ---------- 4 · SECTION HEADS --------------------------------------------- */
+.head{ display:flex; align-items:baseline; gap:1.1rem; padding-block:.9rem;
+  border-top:var(--rule) solid var(--hair) }
+.head__n{ font-family:var(--sans); font-weight:600; font-size:.62rem; letter-spacing:.2em;
+  color:var(--accent); flex:0 0 auto; font-variant-numeric:tabular-nums }
+.head__t{ flex:1 1 auto }
+.head__m{ flex:0 0 auto; text-align:right }
+
+/* ============================================================================
+   5 · THE WINDING — preloader
+   ========================================================================== */
+#wind{
+  position:fixed; inset:0; z-index:9000; background:var(--void); color:#E4E1D8;
+  display:grid; place-items:center;
+  transition:opacity .9s var(--ez), visibility .9s;
+}
+#wind.done{ opacity:0; visibility:hidden; pointer-events:none }
+.wind__in{ display:grid; place-items:center; gap:2.2rem; text-align:center }
+.wind__dial{ width:min(46vw,220px); aspect-ratio:1 }
+.wind__meta{ display:flex; gap:1.4rem; align-items:baseline }
+.wind__pct{ font-family:var(--serif); font-size:2.2rem; line-height:1; font-variant-numeric:tabular-nums }
+.wind__lbl{ font-size:.6rem; letter-spacing:.28em; text-transform:uppercase; font-weight:600;
+  color:rgba(228,225,216,.5) }
+.wind__word{ font-family:var(--serif); font-size:clamp(1.4rem,3vw,2.1rem); letter-spacing:.32em;
+  text-indent:.32em; opacity:0; transform:translateY(8px);
+  transition:opacity .8s var(--ez) .1s, transform .8s var(--ez) .1s }
+#wind.lift .wind__word{ opacity:1; transform:none }
+
+/* ============================================================================
+   6 · NAV + RAILS
+   ========================================================================== */
+.nav{
+  position:fixed; inset:0 0 auto 0; z-index:800;
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  padding:clamp(14px,1.6vw,22px) var(--gut);
+  color:var(--nav-fg,#E4E1D8);
+  transition:color .55s var(--ez), transform .5s var(--ez);
+  mix-blend-mode:normal;
+}
+.nav.hide{ transform:translateY(-120%) }
+.nav__mark{ display:flex; align-items:center; gap:.62rem }
+.nav__mark svg{ width:22px; height:22px; overflow:visible }
+.nav__word{ font-family:var(--serif); font-size:.94rem; letter-spacing:.3em; text-indent:.3em;
+  font-weight:500; white-space:nowrap }
+.nav__links{ display:flex; gap:clamp(.9rem,2vw,2rem); align-items:center }
+.nav__links a{ font-size:.63rem; font-weight:600; letter-spacing:.19em; text-transform:uppercase;
+  position:relative; padding-block:.35rem; opacity:.66; transition:opacity .3s }
+.nav__links a::after{ content:""; position:absolute; left:0; right:100%; bottom:.1rem; height:1px;
+  background:currentColor; transition:right .42s var(--ez) }
+.nav__links a:hover{ opacity:1 } .nav__links a:hover::after{ right:0 }
+.nav__time{ display:flex; align-items:center; gap:.5rem; font-size:.63rem; font-weight:600;
+  letter-spacing:.15em; font-variant-numeric:tabular-nums; opacity:.72 }
+.nav__beat{ width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.35 }
+.nav__beat.on{ opacity:1 }
+
+/* power reserve rail — the page's own reserve, depleting as you read */
+.rail{ position:fixed; right:calc(var(--gut) * .78); top:22vh; bottom:22vh; width:1px; z-index:790;
+  background:currentColor; opacity:.14; color:var(--nav-fg,#E4E1D8);
+  transition:color .55s var(--ez) }
+.rail__fill{ position:absolute; left:-1px; top:0; width:3px; background:var(--bleu-l);
+  height:0; transition:height .12s linear }
+.rail__cap{ position:absolute; left:-13px; width:27px; height:1px; background:currentColor;
+  opacity:.5 }
+.rail__cap--t{ top:0 } .rail__cap--b{ bottom:0 }
+.rail__n{ position:absolute; left:-46px; font-size:.55rem; font-weight:600; letter-spacing:.14em;
+  font-variant-numeric:tabular-nums; opacity:.55; white-space:nowrap; text-align:right; width:38px }
+.rail__n--t{ top:-.4em } .rail__n--b{ bottom:-.4em }
+@media (max-width:900px){ .rail{ display:none } }
+
+/* ============================================================================
+   7 · §01 — LE DÉPART (hero)
+   ========================================================================== */
+#depart{ min-height:100svh; display:flex; flex-direction:column; justify-content:space-between;
+  padding-top:clamp(88px,11vh,132px); padding-bottom:clamp(20px,3vh,34px); overflow:hidden }
+.hero__plate{ position:absolute; inset:0; z-index:0; overflow:hidden }
+.hero__plate img{ width:100%; height:100%; object-fit:cover; object-position:52% 46%;
+  filter:grayscale(.72) contrast(1.06) brightness(.42); transform:scale(1.06) }
+.hero__plate::after{ content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(74% 60% at 68% 52%, rgba(8,9,11,.16), rgba(8,9,11,.88) 74%),
+    linear-gradient(98deg, rgba(8,9,11,.96) 0%, rgba(8,9,11,.90) 30%, rgba(8,9,11,.42) 58%, rgba(8,9,11,.60) 100%),
+    linear-gradient(180deg, rgba(8,9,11,.82) 0%, rgba(8,9,11,.08) 24%, rgba(8,9,11,.42) 66%, rgba(8,9,11,.92) 92%, var(--void) 100%) }
+
+/* the mechanism is the hero OBJECT: offset right, bleeding off the edge, and
+   held quiet enough that the wordmark still owns the page */
+.hero__mech{ position:absolute; z-index:1; pointer-events:none;
+  right:-12%; bottom:-12%; width:min(86vw,1160px);
+  transform:translateY(var(--mechY,0)) scale(var(--mechS,1)) }
+.hero__mech svg{ width:100%; height:auto; opacity:.94; overflow:visible }
+
+.hero__top{ position:relative; z-index:3; display:flex; justify-content:space-between;
+  align-items:flex-start; gap:1.4rem; flex-wrap:wrap }
+.hero__mid{ position:relative; z-index:3; padding-block:clamp(.6rem,3.4vh,2.6rem) }
+.hero__bot{ position:relative; z-index:3; display:flex; justify-content:space-between;
+  align-items:flex-end; gap:1.6rem; flex-wrap:wrap }
+
+.hero__word{ font-family:var(--serif); font-weight:400;
+  font-size:clamp(2.3rem,8.7vw,8.4rem); line-height:.9; letter-spacing:.042em;
+  text-indent:.042em; margin:0; text-shadow:0 2px 60px rgba(8,9,11,.95); white-space:nowrap }
+.hero__word span{ display:inline-block; opacity:0; transform:translateY(.42em) rotateX(-62deg);
+  transform-origin:50% 100%; }
+.hero.go .hero__word span{ animation:letterIn .92s var(--ez) forwards }
+@keyframes letterIn{ to{ opacity:1; transform:none } }
+.hero__rule{ height:1px; background:var(--hair); margin:clamp(.9rem,2.2vh,1.6rem) 0; max-width:62%;
+  transform:scaleX(0); transform-origin:0 50%; transition:transform 1.5s var(--ez) .55s }
+.hero.go .hero__rule{ transform:none }
+.hero__sub{ display:grid; gap:.7rem; max-width:46ch;
+  opacity:0; transform:translateY(10px); transition:opacity .9s var(--ez) .75s, transform .9s var(--ez) .75s }
+.hero.go .hero__sub{ opacity:1; transform:none }
+.hero__claim{ font-family:var(--serif); font-style:italic; font-size:clamp(1rem,1.6vw,1.4rem);
+  color:var(--fg) }
+
+.hero__read{ display:grid; gap:.34rem }
+.hero__read b{ font-family:var(--serif); font-weight:400; font-size:clamp(1.5rem,2.6vw,2.3rem);
+  line-height:1; font-variant-numeric:tabular-nums }
+.hero__cue{ display:flex; align-items:center; gap:.7rem }
+.hero__cue .bar{ width:44px; height:1px; background:currentColor; opacity:.4;
+  animation:cueSlide 2.6s var(--ez-io) infinite }
+@keyframes cueSlide{ 0%{transform:scaleX(0);transform-origin:0 50%} 45%{transform:scaleX(1);transform-origin:0 50%}
+  55%{transform:scaleX(1);transform-origin:100% 50%} 100%{transform:scaleX(0);transform-origin:100% 50%} }
+
+.amp{ display:flex; align-items:center; gap:.6rem; }
+.amp__bar{ width:clamp(80px,11vw,150px); height:2px; background:var(--hair); position:relative }
+.amp__bar i{ position:absolute; inset:0 auto 0 0; background:var(--bleu-l); width:60%;
+  transition:width .35s var(--ez) }
+.amp__bar u{ position:absolute; top:-4px; bottom:-4px; width:1px; background:var(--fg);
+  opacity:.55; left:75% }
+
+/* ============================================================================
+   8 · §02 — LE MÊME (manifesto, paper)
+   ========================================================================== */
+#meme{ padding-block:clamp(6rem,16vh,13rem) }
+.meme__grid{ display:grid; grid-template-columns:1fr; gap:clamp(2rem,5vw,5rem) }
+@media(min-width:960px){ .meme__grid{ grid-template-columns:1.55fr .85fr; align-items:end } }
+.meme__stmt{ font-family:var(--serif); font-weight:400;
+  font-size:clamp(2.2rem,6.6vw,6.6rem); line-height:.98; letter-spacing:-.022em; margin:0 }
+.meme__stmt .w{ display:inline-block; color:rgba(10,11,13,.16); transition:color .05s linear }
+.meme__stmt .w.in{ color:var(--ink) }
+.meme__stmt em{ font-style:italic }
+.meme__stmt .acc.in{ color:var(--bleu) }
+.meme__side{ display:grid; gap:1.6rem; padding-bottom:.6rem }
+.meme__def{ border-left:2px solid var(--bleu); padding-left:1.1rem }
+.meme__def dt{ font-family:var(--serif); font-style:italic; font-size:1.3rem; margin-bottom:.2rem }
+.meme__def dd{ margin:0; font-size:.9rem; line-height:1.62; color:var(--fg-dim) }
+.meme__def dd b{ color:var(--ink); font-weight:500 }
+
+/* ============================================================================
+   9 · §03 — LE CALIBRE (exploded stack, pinned, orbitable)
+   ========================================================================== */
+#calibre{ position:relative }
+.cal__track{ height:520vh }
+.cal__pin{ position:sticky; top:0; height:100svh; overflow:hidden;
+  display:grid; grid-template-rows:auto 1fr auto; gap:0;
+  padding:clamp(66px,8.4vh,104px) var(--gut) clamp(12px,2vh,26px) }
+.cal__stageWrap{ position:relative; display:grid; place-items:center; min-height:0; padding-block:6px }
+.cal__stage{ position:relative; width:min(84vw,70svh); aspect-ratio:1;
+  perspective:1400px; perspective-origin:50% 50%; cursor:grab; touch-action:pan-y }
+.cal__stage.drag{ cursor:grabbing }
+.cal__rot{ position:absolute; inset:0; transform-style:preserve-3d;
+  transform:rotateX(58deg) rotateZ(-22deg) }
+.cal__layer{ position:absolute; inset:0; transform-style:preserve-3d; will-change:transform,opacity }
+.cal__layer svg{ width:100%; height:100%; overflow:visible; display:block }
+.cal__tag{ position:absolute; z-index:5; pointer-events:none; opacity:0;
+  transition:opacity .4s var(--ez), transform .5s var(--ez); transform:translateX(-6px);
+  display:flex; align-items:center; gap:.6rem; white-space:nowrap }
+.cal__tag.on{ opacity:1; transform:none }
+.cal__tag i{ display:block; width:clamp(26px,4vw,64px); height:1px; background:var(--bleu-l);
+  flex:0 0 auto }
+.cal__tag b{ font-family:var(--serif); font-weight:400; font-size:clamp(.85rem,1.3vw,1.15rem);
+  font-style:italic }
+.cal__tag s{ text-decoration:none; font-size:.56rem; font-weight:600; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--fg-dim); margin-left:.5rem }
+.cal__hint{ display:flex; justify-content:space-between; align-items:center; gap:1rem;
+  flex-wrap:wrap; border-top:var(--rule) solid var(--hair); padding-top:.8rem }
+.cal__count{ font-family:var(--serif); font-size:clamp(1.8rem,4vw,3.2rem); line-height:1;
+  font-variant-numeric:tabular-nums }
+.cal__count s{ text-decoration:none; font-size:.4em; opacity:.5 }
+
+/* ============================================================================
+   10 · §04 — SPÉCIFICATION (blueprint, paper)
+   ========================================================================== */
+#spec{ padding-block:clamp(5rem,13vh,10rem) }
+.spec__grid{ display:grid; grid-template-columns:1fr; gap:clamp(2.4rem,5vw,5rem); align-items:start }
+@media(min-width:1000px){ .spec__grid{ grid-template-columns:1.05fr .95fr } }
+.spec__draw{ position:relative; aspect-ratio:1/.92; display:grid; place-items:center }
+.spec__draw svg{ width:100%; height:100%; overflow:visible }
+.spec__list{ display:grid; gap:0; align-self:end }
+.spec__row{ display:grid; grid-template-columns:1fr auto; gap:1rem; align-items:baseline;
+  padding-block:.78rem; border-top:var(--rule) solid var(--hair); position:relative; overflow:hidden }
+.spec__row:last-child{ border-bottom:var(--rule) solid var(--hair) }
+.spec__row dt{ font-size:.63rem; font-weight:600; letter-spacing:.19em; text-transform:uppercase;
+  color:var(--fg-dim) }
+.spec__row dd{ margin:0; font-family:var(--serif); font-size:clamp(1rem,1.5vw,1.35rem);
+  font-variant-numeric:tabular-nums; text-align:right }
+.spec__row dd u{ text-decoration:none; font-size:.62em; opacity:.5; margin-left:.28em }
+.spec__row::after{ content:""; position:absolute; left:0; right:100%; top:0; height:100%;
+  background:rgba(43,76,155,.055); transition:right .5s var(--ez); z-index:-1 }
+.spec__row:hover::after{ right:0 }
+.spec__note{ margin-top:1.6rem; display:flex; gap:.8rem; align-items:flex-start }
+.spec__note i{ flex:0 0 auto; width:9px; height:9px; border-radius:50%; background:var(--ruby);
+  margin-top:.45rem }
+
+/* ============================================================================
+   11 · §05 — L'ÉCHAPPEMENT (the lab, void)
+   ========================================================================== */
+#echappement{ padding-block:clamp(5rem,12vh,9rem) }
+.esc__lab{ display:grid; grid-template-columns:1fr; gap:clamp(1.6rem,3vw,3rem); margin-top:2.6rem }
+@media(min-width:1040px){ .esc__lab{ grid-template-columns:1.35fr .8fr; align-items:start } }
+.esc__view{ position:relative; background:
+    radial-gradient(64% 74% at 50% 46%, #14171D 0%, #0A0C0F 72%);
+  border:var(--rule) solid var(--hair); aspect-ratio:16/10.4; overflow:hidden }
+.esc__view svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+.esc__call{ position:absolute; z-index:4; pointer-events:none; opacity:0; transition:opacity .3s }
+.esc__call.on{ opacity:1 }
+.esc__call b{ font-family:var(--serif); font-style:italic; font-size:clamp(.8rem,1.1vw,1rem);
+  display:block }
+.esc__call s{ text-decoration:none; font-size:.54rem; letter-spacing:.18em; font-weight:600;
+  text-transform:uppercase; color:var(--fg-dim) }
+.esc__panel{ display:grid; gap:1.5rem; align-content:start }
+.esc__ctl{ display:grid; gap:.7rem }
+.esc__ctlHead{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem }
+.esc__ctlHead b{ font-family:var(--serif); font-weight:400; font-size:1.4rem;
+  font-variant-numeric:tabular-nums }
+input[type=range]{ -webkit-appearance:none; appearance:none; width:100%; height:26px;
+  background:transparent; cursor:pointer; margin:0 }
+input[type=range]::-webkit-slider-runnable-track{ height:1px; background:var(--hair) }
+input[type=range]::-moz-range-track{ height:1px; background:var(--hair) }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:13px; height:13px;
+  border-radius:50%; background:var(--bleu-l); margin-top:-6px;
+  box-shadow:0 0 0 4px rgba(109,151,222,.16) }
+input[type=range]::-moz-range-thumb{ width:13px; height:13px; border:0; border-radius:50%;
+  background:var(--bleu-l); box-shadow:0 0 0 4px rgba(109,151,222,.16) }
+.esc__phase{ display:grid; gap:0 }
+.esc__phase div{ display:grid; grid-template-columns:auto 1fr auto; gap:.8rem; align-items:baseline;
+  padding-block:.6rem; border-top:var(--rule) solid var(--hair); opacity:.4;
+  transition:opacity .25s, color .25s }
+.esc__phase div.on{ opacity:1; color:var(--bleu-l) }
+.esc__phase em{ font-style:italic; font-family:var(--serif); font-size:1rem }
+.esc__phase s{ text-decoration:none; font-size:.58rem; letter-spacing:.16em; font-weight:600;
+  text-transform:uppercase }
+.esc__phase u{ text-decoration:none; font-size:.6rem; font-variant-numeric:tabular-nums; opacity:.6 }
+
+/* the isochronism proof — two balances, different amplitudes, one period */
+.proof{ margin-top:clamp(3rem,7vh,6rem); border-top:var(--rule) solid var(--hair); padding-top:2rem }
+.proof__row{ display:grid; grid-template-columns:1fr; gap:clamp(1.4rem,3vw,2.6rem); margin-top:1.8rem }
+@media(min-width:860px){ .proof__row{ grid-template-columns:1fr 1fr auto } }
+.proof__cell{ text-align:center; display:grid; gap:.8rem; justify-items:center }
+.proof__cell svg{ width:min(34vw,240px); height:auto; overflow:visible }
+.proof__amp{ font-family:var(--serif); font-size:clamp(1.4rem,2.4vw,2rem); line-height:1;
+  font-variant-numeric:tabular-nums }
+.proof__tot{ display:grid; gap:.5rem; align-content:center; justify-items:start;
+  border-left:var(--rule) solid var(--hair); padding-left:clamp(1rem,2.4vw,2.4rem) }
+@media(max-width:859px){ .proof__tot{ border-left:0; border-top:var(--rule) solid var(--hair);
+  padding-left:0; padding-top:1.4rem; justify-items:center; text-align:center } }
+.proof__big{ font-family:var(--serif); font-size:clamp(2.4rem,6vw,4.6rem); line-height:.94;
+  font-variant-numeric:tabular-nums }
+.proof__delta{ color:var(--bleu-l) }
+
+/* ============================================================================
+   12 · §06 — LA COLLECTION (horizontal, paper)
+   ========================================================================== */
+#collection{ position:relative }
+.col__track{ height:460vh }
+.col__pin{ position:sticky; top:0; height:100svh; overflow:hidden; display:flex; flex-direction:column;
+  padding-top:clamp(78px,10vh,116px) }
+.col__head{ padding-inline:var(--gut) }
+.col__strip{ flex:1 1 auto; min-height:0; display:flex; align-items:center; gap:clamp(20px,3vw,54px);
+  padding-inline:var(--gut); will-change:transform }
+.piece{ max-height:100% }
+.piece{ flex:0 0 auto; width:clamp(280px,min(56svh,74vw),520px); display:grid; gap:.75rem;
+  grid-template-rows:auto auto auto; align-content:center }
+.piece__fig{ position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--paper-3) }
+.piece__fig img{ width:100%; height:100%; object-fit:cover;
+  filter:grayscale(1) contrast(1.08); transition:filter .8s var(--ez), transform 1.2s var(--ez);
+  transform:scale(1.02) }
+.piece:hover .piece__fig img, .piece.near .piece__fig img{ filter:grayscale(0) contrast(1.02);
+  transform:scale(1.06) }
+.piece__ref{ position:absolute; left:0; top:0; padding:.55rem .7rem; background:var(--paper-2);
+  font-size:.56rem; font-weight:700; letter-spacing:.2em; z-index:2 }
+.piece__ed{ position:absolute; right:0; bottom:0; padding:.5rem .7rem; background:var(--ink);
+  color:var(--paper-2); font-size:.55rem; font-weight:600; letter-spacing:.16em; z-index:2 }
+.piece__nm{ font-family:var(--serif); font-size:clamp(1.1rem,1.72vw,1.72rem); line-height:1.02;
+  display:flex; align-items:baseline; gap:.6rem; flex-wrap:wrap }
+.piece__nm i{ font-style:italic; font-size:.56em; opacity:.55 }
+.piece__spec{ display:flex; gap:1.2rem; flex-wrap:wrap; border-top:var(--rule) solid var(--hair);
+  padding-top:.66rem }
+.piece__spec div{ display:grid; gap:.16rem }
+.piece__spec s{ text-decoration:none; font-size:.53rem; font-weight:600; letter-spacing:.17em;
+  text-transform:uppercase; color:var(--fg-dim) }
+.piece__spec b{ font-family:var(--serif); font-weight:400; font-size:.92rem;
+  font-variant-numeric:tabular-nums }
+.col__foot{ padding:.8rem var(--gut) clamp(16px,2.4vh,28px); display:flex; gap:1.2rem;
+  align-items:center; justify-content:space-between; flex-wrap:wrap }
+.col__prog{ flex:1 1 160px; max-width:340px; height:1px; background:var(--hair); position:relative }
+.col__prog i{ position:absolute; left:0; top:-1px; height:3px; background:var(--bleu); width:0 }
+
+/* ============================================================================
+   13 · §07 — LA LOUPE (magnifier, void)
+   ========================================================================== */
+#loupe{ position:relative; min-height:100svh; display:grid; align-content:center;
+  padding-block:clamp(4rem,10vh,8rem); overflow:hidden }
+.lp__stage{ position:relative; width:100%; aspect-ratio:16/9; max-height:74svh; overflow:hidden;
+  background:var(--void-2); cursor:none }
+.lp__stage img{ width:100%; height:100%; object-fit:cover;
+  filter:grayscale(.86) brightness(.62) contrast(1.1) }
+.lp__lens{ position:absolute; width:var(--lens,300px); height:var(--lens,300px); border-radius:50%;
+  left:0; top:0; pointer-events:none; opacity:0; transition:opacity .35s var(--ez);
+  background-repeat:no-repeat;
+  box-shadow:0 0 0 2px rgba(228,225,216,.82), 0 0 0 12px rgba(8,9,11,.42),
+             0 0 0 13px rgba(176,138,78,.42), 0 34px 80px rgba(0,0,0,.6);
+  transform:translate(-50%,-50%) }
+.lp__stage.live .lp__lens{ opacity:1 }
+.lp__lens::after{ content:""; position:absolute; inset:0; border-radius:50%;
+  background:linear-gradient(148deg, rgba(255,255,255,.20) 0%, transparent 36%, transparent 74%,
+    rgba(255,255,255,.09) 100%) }
+.lp__x{ position:absolute; inset:0; pointer-events:none; opacity:.34;
+  background:
+    linear-gradient(90deg, transparent calc(50% - .5px), rgba(228,225,216,.5) 50%, transparent calc(50% + .5px)),
+    linear-gradient(0deg, transparent calc(50% - .5px), rgba(228,225,216,.5) 50%, transparent calc(50% + .5px));
+  mask-image:radial-gradient(circle at var(--mx,50%) var(--my,50%), #000 0, #000 var(--lensR,150px), transparent calc(var(--lensR,150px) + 1px));
+  -webkit-mask-image:radial-gradient(circle at var(--mx,50%) var(--my,50%), #000 0, #000 var(--lensR,150px), transparent calc(var(--lensR,150px) + 1px)) }
+.lp__pin{ position:absolute; z-index:3; transform:translate(-50%,-50%); pointer-events:none }
+.lp__pin i{ display:block; width:9px; height:9px; border:1px solid rgba(228,225,216,.7);
+  border-radius:50%; transition:background .3s, border-color .3s }
+.lp__pin.hit i{ background:var(--bleu-l); border-color:var(--bleu-l) }
+.lp__cap{ position:absolute; left:14px; top:-6px; white-space:nowrap; opacity:0;
+  transform:translateX(-4px); transition:opacity .35s var(--ez), transform .35s var(--ez) }
+.lp__pin.hit .lp__cap{ opacity:1; transform:none }
+.lp__cap b{ font-family:var(--serif); font-style:italic; font-size:1rem; display:block; line-height:1.2 }
+.lp__cap s{ text-decoration:none; font-size:.54rem; font-weight:600; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--fg-dim) }
+.lp__hint{ position:absolute; left:50%; bottom:clamp(14px,3vh,30px); transform:translateX(-50%);
+  z-index:3; transition:opacity .5s }
+.lp__stage.live .lp__hint{ opacity:0 }
+
+/* ============================================================================
+   14 · §08 — LES MÉTIERS (paper)
+   ========================================================================== */
+#metiers{ padding-block:clamp(5rem,13vh,10rem) }
+.mt__grid{ display:grid; grid-template-columns:1fr; gap:clamp(2.4rem,4vw,3.4rem); margin-top:3rem }
+@media(min-width:760px){ .mt__grid{ grid-template-columns:repeat(2,1fr) } }
+@media(min-width:1240px){ .mt__grid{ grid-template-columns:repeat(4,1fr) } }
+.mt{ display:grid; gap:1rem; align-content:start }
+.mt__fig{ aspect-ratio:4/5; overflow:hidden; background:var(--paper-3); position:relative }
+.mt__fig img{ width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.05);
+  transform:scale(1.03); transition:filter .9s var(--ez), transform 1.4s var(--ez) }
+.mt:hover .mt__fig img{ filter:grayscale(0); transform:scale(1.08) }
+.mt__fig i{ position:absolute; left:0; bottom:0; padding:.5rem .68rem; background:var(--ink);
+  color:var(--paper-2); font-size:.55rem; font-weight:700; letter-spacing:.2em; font-style:normal }
+.mt h3{ font-family:var(--serif); font-weight:400; font-size:clamp(1.35rem,2vw,1.85rem);
+  margin:0; line-height:1.04 }
+.mt h3 em{ display:block; font-size:.5em; font-style:italic; opacity:.55; letter-spacing:.01em;
+  margin-top:.22rem }
+.mt p{ margin:0; font-size:.86rem; line-height:1.62; color:var(--fg-dim) }
+.mt__hr{ height:1px; background:var(--hair); transform:scaleX(0); transform-origin:0 50%;
+  transition:transform .9s var(--ez) }
+.mt.in .mt__hr{ transform:none }
+
+/* ============================================================================
+   15 · §09 — LA MAISON (void) + réserve
+   ========================================================================== */
+#maison{ position:relative; padding-block:clamp(5rem,13vh,10rem); overflow:hidden }
+.mz__bg{ position:absolute; inset:0; z-index:0 }
+.mz__bg img{ width:100%; height:100%; object-fit:cover; filter:grayscale(.92) brightness(.3) contrast(1.15) }
+.mz__bg::after{ content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,var(--void) 0%,rgba(8,9,11,.62) 34%,rgba(8,9,11,.72) 62%,var(--void) 100%) }
+.mz__in{ position:relative; z-index:1 }
+.mz__grid{ display:grid; grid-template-columns:1fr; gap:clamp(2.6rem,6vw,6rem); margin-top:3rem;
+  align-items:center }
+@media(min-width:1000px){ .mz__grid{ grid-template-columns:.9fr 1.1fr } }
+.res{ display:grid; place-items:center; position:relative }
+.res svg{ width:min(66vw,420px); height:auto; overflow:visible }
+.res__mid{ position:absolute; inset:0; display:grid; place-items:center; text-align:center; gap:.2rem }
+.res__h{ font-family:var(--serif); font-size:clamp(2rem,4.4vw,3.4rem); line-height:.9;
+  font-variant-numeric:tabular-nums }
+.res__h u{ text-decoration:none; font-size:.32em; opacity:.55; margin-left:.14em }
+.mz__figs{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(.6rem,1.4vw,1.2rem);
+  margin-top:clamp(2.4rem,6vh,4.4rem) }
+.mz__figs figure{ margin:0; display:grid; gap:.6rem }
+.mz__figs img{ aspect-ratio:4/3; object-fit:cover; width:100%;
+  filter:grayscale(1) brightness(.78) contrast(1.06); transition:filter .9s var(--ez) }
+.mz__figs figure:hover img{ filter:grayscale(0) brightness(.92) }
+.mz__figs figcaption{ font-size:.55rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--fg-dim) }
+.mz__facts{ display:grid; gap:0; margin-top:2rem }
+.mz__facts > div{ display:grid; grid-template-columns:auto 1fr auto; gap:1rem; align-items:baseline;
+  padding-block:.82rem; border-top:var(--rule) solid var(--hair) }
+.mz__facts s{ text-decoration:none; font-size:.58rem; font-weight:600; letter-spacing:.19em;
+  text-transform:uppercase; color:var(--accent) }
+.mz__facts em{ font-style:normal; font-size:.86rem; color:var(--fg-dim) }
+.mz__facts b{ font-family:var(--serif); font-weight:400; font-size:clamp(1.2rem,2vw,1.7rem);
+  font-variant-numeric:tabular-nums }
+
+/* ============================================================================
+   16 · §10 — RENDEZ-VOUS (paper) + footer
+   ========================================================================== */
+#rendezvous{ padding-block:clamp(5rem,13vh,10rem) }
+.rv__grid{ display:grid; grid-template-columns:1fr; gap:clamp(2.6rem,5vw,5rem); margin-top:2.6rem }
+@media(min-width:960px){ .rv__grid{ grid-template-columns:1.1fr .9fr } }
+.fld{ display:grid; gap:.34rem; padding-block:.9rem; border-bottom:var(--rule) solid var(--hair);
+  position:relative }
+.fld label{ font-size:.58rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--fg-dim) }
+.fld input,.fld select,.fld textarea{ font-family:var(--serif); font-size:clamp(1rem,1.5vw,1.25rem);
+  background:transparent; border:0; padding:.2rem 0; color:var(--ink); width:100%; outline:none;
+  border-radius:0 }
+.fld textarea{ resize:vertical; min-height:2.6em; line-height:1.42 }
+.fld::after{ content:""; position:absolute; left:0; bottom:-1px; height:1px; width:0;
+  background:var(--bleu); transition:width .5s var(--ez) }
+.fld:focus-within::after{ width:100% }
+.fld select{ appearance:none; -webkit-appearance:none; cursor:pointer }
+.rv__send{ margin-top:2rem; display:inline-flex; align-items:center; gap:1rem;
+  border:var(--rule) solid var(--ink); padding:.95rem 1.5rem; position:relative; overflow:hidden;
+  font-size:.63rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase }
+.rv__send span{ position:relative; z-index:1; transition:color .45s var(--ez) }
+.rv__send::before{ content:""; position:absolute; inset:0; background:var(--ink);
+  transform:scaleY(0); transform-origin:50% 100%; transition:transform .45s var(--ez) }
+.rv__send:hover::before{ transform:none }
+.rv__send:hover span{ color:var(--paper-2) }
+.rv__ok{ margin-top:1rem; font-family:var(--serif); font-style:italic; opacity:0; height:0;
+  transition:opacity .5s }
+.rv__ok.on{ opacity:1; height:auto }
+.rv__aside{ display:grid; gap:1.6rem; align-content:start }
+.rv__addr{ font-family:var(--serif); font-size:clamp(1.05rem,1.6vw,1.35rem); line-height:1.5 }
+.rv__map{ aspect-ratio:4/3; position:relative; overflow:hidden; border:var(--rule) solid var(--hair) }
+.rv__map svg{ position:absolute; inset:0; width:100%; height:100% }
+
+footer{ background:var(--void); color:#E4E1D8; padding:clamp(3rem,8vh,6rem) 0 clamp(1.4rem,3vh,2.4rem);
+  --fg:#E4E1D8; --fg-dim:rgba(228,225,216,.5); --hair:rgba(228,225,216,.15); --accent:#6D97DE }
+.ft__word{ font-family:var(--serif); font-size:clamp(2rem,12.4vw,10.6rem); line-height:.84; white-space:nowrap;
+  letter-spacing:.03em; text-indent:.03em; margin:0 0 clamp(1.4rem,4vh,3rem);
+  border-bottom:var(--rule) solid var(--hair); padding-bottom:clamp(1rem,3vh,2rem) }
+.ft__grid{ display:grid; grid-template-columns:1fr; gap:2rem }
+@media(min-width:760px){ .ft__grid{ grid-template-columns:repeat(4,1fr) } }
+.ft__col{ display:grid; gap:.55rem; align-content:start }
+.ft__col a{ font-size:.84rem; color:var(--fg-dim); transition:color .3s }
+.ft__col a:hover{ color:var(--fg) }
+.ft__bot{ margin-top:clamp(2.4rem,6vh,4rem); padding-top:1rem; border-top:var(--rule) solid var(--hair);
+  display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; align-items:center }
+.ft__clock{ display:flex; align-items:center; gap:.7rem; font-variant-numeric:tabular-nums }
+.ft__clock svg{ width:34px; height:34px; overflow:visible }
+.ft__clock b{ font-family:var(--serif); font-weight:400; font-size:1.15rem }
+
+/* ---------- 17 · reveals -------------------------------------------------- */
+.rv{ opacity:0; transform:translateY(22px); transition:opacity .95s var(--ez), transform .95s var(--ez) }
+.rv.in{ opacity:1; transform:none }
+.rv-d1{ transition-delay:.09s } .rv-d2{ transition-delay:.18s } .rv-d3{ transition-delay:.27s }
+.rv-d4{ transition-delay:.36s }
+
+/* ---------- 18 · reduced motion ------------------------------------------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important }
+  .rv{ opacity:1; transform:none }
+  .cal__track,.col__track{ height:auto }
+  .cal__pin,.col__pin{ position:static; height:auto }
+  .cal__stage{ width:min(66vh,80vw) }
+  .hero__word span{ opacity:1; transform:none }
+  .hero__rule{ transform:none } .hero__sub{ opacity:1; transform:none }
+  .meme__stmt .w{ color:var(--ink) }
+  .col__strip{ flex-wrap:wrap; justify-content:center }
+}
+
+/* ============================================================================
+   19 · SMALL SCREENS — a real pass, not a shrink.
+   The six nav labels cannot fit a phone, the section heads run off the right,
+   and the mechanism, parked bottom-right for the desktop split, becomes a
+   sliver. Each is fixed here rather than by making everything smaller.
+   ========================================================================== */
+.nav__burger{ display:none; align-items:center; gap:.5rem; font-size:.62rem; font-weight:700;
+  letter-spacing:.2em; text-transform:uppercase; padding:.4rem 0 }
+.nav__burger i{ display:block; width:20px; height:8px; position:relative }
+.nav__burger i::before,.nav__burger i::after{ content:""; position:absolute; left:0; right:0;
+  height:1px; background:currentColor; transition:transform .4s var(--ez) }
+.nav__burger i::before{ top:0 } .nav__burger i::after{ bottom:0 }
+body.menu .nav__burger i::before{ transform:translateY(3.5px) rotate(15deg) }
+body.menu .nav__burger i::after{ transform:translateY(-3.5px) rotate(-15deg) }
+
+#menu{ position:fixed; inset:0; z-index:790; background:var(--void); color:#E4E1D8;
+  display:grid; align-content:center; gap:.2rem; padding:0 var(--gut);
+  opacity:0; visibility:hidden; transition:opacity .5s var(--ez), visibility .5s }
+body.menu #menu{ opacity:1; visibility:visible }
+#menu a{ font-family:var(--serif); font-size:clamp(1.8rem,9vw,3rem); line-height:1.22;
+  display:flex; align-items:baseline; gap:.7rem; border-bottom:1px solid rgba(228,225,216,.14);
+  padding-block:.5rem }
+#menu a s{ text-decoration:none; font-family:var(--sans); font-size:.56rem; font-weight:700;
+  letter-spacing:.2em; color:rgba(228,225,216,.45) }
+#menu .lbl{ margin-top:1.6rem; color:rgba(228,225,216,.5) }
+
+@media (max-width:960px){
+  .nav__links{ display:none }
+  .nav__burger{ display:flex }
+  .head{ flex-wrap:wrap; row-gap:.2rem }
+  .head__t{ flex:1 1 auto }
+  .head__m{ flex:1 0 100%; text-align:left; opacity:.7 }
+}
+@media (max-width:760px){
+  .hero__top{ flex-direction:column; gap:.55rem }
+  .hero__top > div:last-child{ text-align:left !important }
+  /* the machine becomes the middle of the page instead of a corner ornament */
+  .hero__mech{ right:auto; left:50%; bottom:auto; top:46%; width:184vw;
+    transform:translate(-50%,-42%) translateY(var(--mechY,0)) scale(var(--mechS,1)) }
+  .hero__mech svg{ opacity:.62 }
+  #depart{ padding-top:clamp(72px,13vh,110px) }
+  .hero__mid{ padding-block:clamp(2rem,8vh,5rem) }
+  .hero__bot{ gap:1rem }
+  .hero__bot > div:first-child{ gap:1.2rem !important; width:100% }
+  .cal__tag{ display:none }
+  .cal__hint{ gap:.4rem }
+  .esc__lab{ gap:1.6rem }
+  .lp__stage{ aspect-ratio:4/3 }
+  .mz__figs{ grid-template-columns:1fr; gap:1.2rem }
+  .ft__word{ white-space:normal; font-size:clamp(2rem,15vw,4rem) }
+  .proof__cell svg{ width:min(46vw,220px) }
+}
+@media (max-width:420px){
+  .nav__word{ font-size:.8rem; letter-spacing:.24em; text-indent:.24em }
+  .piece__spec{ gap:.8rem }
+}
+@media (max-width:640px){
+  :root{ --label-track:.18em }
+  .cal__stage{ width:88vw }
+  .esc__view{ aspect-ratio:4/3.4 }
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================================
+     LE REMONTAGE — the winding. 0 → 72 h while the plates load.
+     ====================================================================== -->
+<div id="wind">
+  <div class="wind__in">
+    <svg class="wind__dial" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(228,225,216,.14)" stroke-width="1"/>
+      <path id="windArcBg" d="" fill="none" stroke="rgba(228,225,216,.2)" stroke-width="3"/>
+      <path id="windArc"   d="" fill="none" stroke="#6D97DE" stroke-width="3"/>
+      <g id="windTicks" stroke="rgba(228,225,216,.34)" stroke-width="1"></g>
+      <circle cx="100" cy="100" r="3" fill="#A3243B"/>
+      <line id="windHand" x1="100" y1="100" x2="100" y2="34" stroke="#E4E1D8" stroke-width="1.6"/>
+    </svg>
+    <div class="wind__meta">
+      <div class="wind__pct"><span id="windH">0</span><span style="font-size:.44em;opacity:.5"> H</span></div>
+      <div class="wind__lbl">Réserve de marche</div>
+    </div>
+    <div class="wind__word">ISOCHRONE</div>
+  </div>
+</div>
+
+<!-- ========================= NAV ========================================= -->
+<nav class="nav" id="nav">
+  <a class="nav__mark" href="#depart" aria-label="ISOCHRONE — accueil">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="12.4" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".45"/>
+      <circle id="markRing" cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1.4"
+              stroke-dasharray="4 3.2" style="transform-origin:16px 16px"/>
+      <circle cx="16" cy="16" r="2" fill="#A3243B"/>
+      <path d="M16 1.6v3.2M16 27.2v3.2M1.6 16h3.2M27.2 16h3.2" stroke="currentColor" stroke-width="1.3"/>
+    </svg>
+    <span class="nav__word">ISOCHRONE</span>
+  </a>
+  <div class="nav__links">
+    <a href="#meme">Le même</a>
+    <a href="#calibre">Le calibre</a>
+    <a href="#echappement">L&rsquo;échappement</a>
+    <a href="#collection">Collection</a>
+    <a href="#maison">La maison</a>
+    <a href="#rendezvous">Rendez-vous</a>
+  </div>
+  <div class="nav__time"><span class="nav__beat" id="navBeat"></span><span id="navClock">--:--:--</span></div>
+  <button class="nav__burger" id="burger" aria-label="Index" aria-expanded="false"><i></i><span id="burgerTxt">Index</span></button>
+</nav>
+
+<div id="menu" aria-hidden="true">
+  <a href="#meme"><s>01</s>Le même</a>
+  <a href="#calibre"><s>02</s>Le calibre</a>
+  <a href="#spec"><s>03</s>Spécification</a>
+  <a href="#echappement"><s>04</s>L&rsquo;échappement</a>
+  <a href="#collection"><s>05</s>La collection</a>
+  <a href="#loupe"><s>06</s>La loupe</a>
+  <a href="#metiers"><s>07</s>Les métiers</a>
+  <a href="#maison"><s>08</s>La maison</a>
+  <a href="#rendezvous"><s>09</s>Rendez-vous</a>
+  <span class="lbl">Vallée de Joux · Le Brassus</span>
+</div>
+
+<div class="rail" id="rail" aria-hidden="true">
+  <span class="rail__cap rail__cap--t"></span><span class="rail__cap rail__cap--b"></span>
+  <span class="rail__n rail__n--t">72 H</span><span class="rail__n rail__n--b">0 H</span>
+  <span class="rail__fill" id="railFill"></span>
+</div>
+
+<main>
+
+<!-- =========================================================================
+     §01 · LE DÉPART
+     ====================================================================== -->
+<section id="depart" class="hero" data-ground="void" data-nav="light">
+  <div class="hero__plate"><img src="assets/img/hero-movement.jpg" alt="Macrographie d&rsquo;un mouvement mécanique" fetchpriority="high"></div>
+  <div class="hero__mech" id="heroMech"></div>
+
+  <div class="wrap hero__top">
+    <div class="lbl">Manufacture horlogère<br><span style="opacity:.66">Vallée de Joux · Suisse</span></div>
+    <div class="lbl" style="text-align:right">Fondée en 1897<br><span style="opacity:.66">Sér. ISO·01 — 12 pièces / an</span></div>
+  </div>
+
+  <div class="wrap hero__mid">
+    <h1 class="hero__word" id="heroWord">ISOCHRONE</h1>
+    <div class="hero__rule"></div>
+    <div class="hero__sub">
+      <p class="hero__claim" style="margin:0">Nothing is harder than the same.</p>
+      <p class="lbl" style="margin:0;line-height:1.7">Isochronisme — <span style="opacity:.66">the period does not change with the amplitude</span></p>
+    </div>
+  </div>
+
+  <div class="wrap hero__bot">
+    <div style="display:flex;gap:clamp(1.4rem,4vw,4rem);align-items:flex-end;flex-wrap:wrap">
+      <div class="hero__read">
+        <span class="lbl">Fréquence</span>
+        <b class="num">28 800 <span style="font-size:.44em;opacity:.55">A/h</span></b>
+      </div>
+      <div class="hero__read">
+        <span class="lbl">Amplitude</span>
+        <b class="num"><span id="ampVal">270</span><span style="font-size:.5em;opacity:.55">°</span></b>
+        <div class="amp"><span class="amp__bar"><i id="ampFill"></i><u></u></span>
+          <span class="folio">consigne 270°</span></div>
+      </div>
+      <div class="hero__read">
+        <span class="lbl">Battements</span>
+        <b class="num" id="beatCount">0</b>
+      </div>
+    </div>
+    <div class="hero__cue lbl"><span class="bar"></span> Scroll — the movement is live</div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     §02 · LE MÊME
+     ====================================================================== -->
+<section id="meme" data-ground="paper" data-nav="dark">
+  <div class="wrap">
+    <div class="head">
+      <span class="head__n">[ 01 ]</span>
+      <span class="head__t lbl">Le même</span>
+      <span class="head__m lbl">Isochronisme</span>
+    </div>
+
+    <div class="meme__grid" style="margin-top:clamp(2.4rem,6vh,5rem)">
+      <h2 class="meme__stmt" id="memeStmt">A watch is not asked to be fast. It is asked to be <em>identical</em> — this hour, the next, the ten-thousandth. Everything we make exists to defend one number against the world: <span class="acc">the period.</span></h2>
+
+      <div class="meme__side">
+        <dl class="meme__def">
+          <dt>isochrone, adj.</dt>
+          <dd>from the Greek <b>ísos</b>, equal, and <b>khrónos</b>, time. Of an oscillator: whose period is <b>independent of its amplitude.</b> A pendulum is very nearly isochronous. A balance and its spring can be made so &mdash; with a terminal curve, a variable-inertia rim, and about four hundred hours of a régleur&rsquo;s attention.</dd>
+        </dl>
+        <p class="body">Gravity pulls at the balance differently in every position of the wrist. The mainspring pushes hard when wound and weakly at the end of its run. Steel expands in a warm room. <strong>An isochronous movement ignores all three.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     §03 · LE CALIBRE — exploded, orbitable
+     ====================================================================== -->
+<section id="calibre" data-ground="void" data-nav="light">
+  <div class="cal__track" id="calTrack">
+    <div class="cal__pin" id="calPin">
+      <div class="head" style="border-color:var(--hair)">
+        <span class="head__n">[ 02 ]</span>
+        <span class="head__t lbl">Le calibre ISO·01</span>
+        <span class="head__m lbl">Vue éclatée — 9 niveaux</span>
+      </div>
+
+      <div class="cal__stageWrap">
+        <div class="cal__stage" id="calStage">
+          <div class="cal__rot" id="calRot"></div>
+        </div>
+      </div>
+
+      <div class="cal__hint">
+        <div class="lbl" id="calStateLbl">Éclaté — faites défiler pour assembler · glissez pour tourner</div>
+        <div class="cal__count"><span id="calPart">01</span><s> / 09</s></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     §04 · SPÉCIFICATION
+     ====================================================================== -->
+<section id="spec" data-ground="paper" data-nav="dark">
+  <div class="wrap">
+    <div class="head">
+      <span class="head__n">[ 03 ]</span>
+      <span class="head__t lbl">Spécification</span>
+      <span class="head__m lbl">Calibre ISO·01 — planche 1/1</span>
+    </div>
+
+    <div class="spec__grid" style="margin-top:clamp(2rem,5vh,4rem)">
+      <div class="spec__draw rv" id="specDraw"></div>
+
+      <div>
+        <h2 class="dsp dsp--s rv" style="margin-bottom:1.6rem">Calibre <em>ISO·01</em></h2>
+        <dl class="spec__list rv rv-d1">
+          <div class="spec__row"><dt>Diamètre d&rsquo;encageage</dt><dd class="num">30,60<u>mm</u></dd></div>
+          <div class="spec__row"><dt>Hauteur totale</dt><dd class="num">5,85<u>mm</u></dd></div>
+          <div class="spec__row"><dt>Fréquence</dt><dd class="num">28 800<u>A/h · 4 Hz</u></dd></div>
+          <div class="spec__row"><dt>Angle de levée</dt><dd class="num">52<u>°</u></dd></div>
+          <div class="spec__row"><dt>Réserve de marche</dt><dd class="num">72<u>heures</u></dd></div>
+          <div class="spec__row"><dt>Rubis</dt><dd class="num">31</dd></div>
+          <div class="spec__row"><dt>Composants</dt><dd class="num">218</dd></div>
+          <div class="spec__row"><dt>Spiral</dt><dd class="num">Courbe Breguet<u>silicium</u></dd></div>
+          <div class="spec__row"><dt>Balancier</dt><dd class="num">Libre, 4 masselottes</dd></div>
+          <div class="spec__row"><dt>Écart moyen</dt><dd class="num">&minus;1 / +3<u>s / jour</u></dd></div>
+        </dl>
+        <div class="spec__note rv rv-d2"><i></i>
+          <p class="body" style="max-width:52ch;margin:0">Each calibre is regulated in <strong>six positions</strong> and two temperatures over <strong>twenty-one days</strong> before it is cased. The rate certificate travels with the piece and carries the régleur&rsquo;s number, not the maison&rsquo;s.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     §05 · L&rsquo;ÉCHAPPEMENT — the lab
+     ====================================================================== -->
+<section id="echappement" data-ground="void" data-nav="light">
+  <div class="wrap">
+    <div class="head">
+      <span class="head__n">[ 04 ]</span>
+      <span class="head__t lbl">L&rsquo;échappement</span>
+      <span class="head__m lbl">Ancre suisse à levée — en direct</span>
+    </div>
+
+    <div style="margin-top:clamp(2rem,5vh,3.4rem);max-width:62ch">
+      <h2 class="dsp dsp--s rv">Eight times a second, the movement lets go of exactly <em>one tooth</em>.</h2>
+      <p class="body rv rv-d1" style="margin-top:1.2rem;max-width:58ch">Everything upstream — the barrel, the train, the wheels — exists only to arrive here. The escapement is the one place where a continuous force is cut into countable pieces. <strong>Slow it down and watch the four phases.</strong></p>
+    </div>
+
+    <div class="esc__lab">
+      <div class="esc__view" id="escView"></div>
+
+      <div class="esc__panel">
+        <div class="esc__ctl rv">
+          <div class="esc__ctlHead">
+            <span class="lbl">Vitesse d&rsquo;observation</span>
+            <b class="num" id="escSpeedVal">1 : 1</b>
+          </div>
+          <input type="range" id="escSpeed" min="0" max="100" value="100" aria-label="Vitesse d&rsquo;observation">
+          <div style="display:flex;justify-content:space-between"><span class="folio">1 : 120</span><span class="folio">temps réel</span></div>
+        </div>
+
+        <div class="esc__phase" id="escPhases">
+          <div data-ph="0"><s>i</s><em>Repos</em><u>banking</u></div>
+          <div data-ph="1"><s>ii</s><em>Dégagement</em><u>unlocking</u></div>
+          <div data-ph="2"><s>iii</s><em>Impulsion</em><u>impulse</u></div>
+          <div data-ph="3"><s>iv</s><em>Chute</em><u>drop</u></div>
+        </div>
+
+        <div class="esc__ctl rv">
+          <div class="esc__ctlHead"><span class="lbl">Amplitude du balancier</span><b class="num"><span id="escAmpVal">270</span>°</b></div>
+          <input type="range" id="escAmp" min="180" max="330" value="270" aria-label="Amplitude du balancier">
+          <p class="body" style="font-size:.8rem;margin:.4rem 0 0">Move it. The swing gets wider and narrower — <strong>the period does not move at all.</strong> That is the whole trade.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- the proof -->
+    <div class="proof">
+      <div class="head" style="border:0;padding-top:0">
+        <span class="head__n">[ 04·a ]</span>
+        <span class="head__t lbl">La preuve</span>
+        <span class="head__m lbl">Deux amplitudes · une période</span>
+      </div>
+      <div class="proof__row">
+        <div class="proof__cell"><div id="proofA"></div>
+          <div class="proof__amp num">205°</div><span class="lbl">Balancier A — ressort détendu</span></div>
+        <div class="proof__cell"><div id="proofB"></div>
+          <div class="proof__amp num">315°</div><span class="lbl">Balancier B — ressort armé</span></div>
+        <div class="proof__tot">
+          <span class="lbl">Battements depuis l&rsquo;ouverture</span>
+          <div class="proof__big num" id="proofCount">0</div>
+          <span class="lbl">Écart entre A et B</span>
+          <div class="proof__big proof__delta num" id="proofDelta">0,000 s</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     §06 · LA COLLECTION — horizontal
+     ====================================================================== -->
+<section id="collection" data-ground="paper" data-nav="dark">
+  <div class="col__track" id="colTrack">
+    <div class="col__pin" id="colPin">
+      <div class="col__head">
+        <div class="head">
+          <span class="head__n">[ 05 ]</span>
+          <span class="head__t lbl">La collection</span>
+          <span class="head__m lbl">Cinq références · série ISO</span>
+        </div>
+      </div>
+
+      <div class="col__strip" id="colStrip">
+        <article class="piece">
+          <div class="piece__fig"><span class="piece__ref">RÉF. 1897</span><span class="piece__ed">12 / AN</span>
+            <img src="assets/img/mvt-isolated.jpg" alt="Référence 1897" loading="lazy"></div>
+          <h3 class="piece__nm">Origine <i>ISO·01</i></h3>
+          <div class="piece__spec">
+            <div><s>Boîtier</s><b class="num">38,0 mm</b></div>
+            <div><s>Réserve</s><b class="num">72 h</b></div>
+            <div><s>Complication</s><b>Petite seconde</b></div>
+          </div>
+        </article>
+
+        <article class="piece">
+          <div class="piece__fig"><span class="piece__ref">RÉF. 1911</span><span class="piece__ed">8 / AN</span>
+            <img src="assets/img/dial-blue-macro.jpg" alt="Référence 1911 — seconde morte" loading="lazy"></div>
+          <h3 class="piece__nm">Seconde Morte <i>ISO·02</i></h3>
+          <div class="piece__spec">
+            <div><s>Boîtier</s><b class="num">39,5 mm</b></div>
+            <div><s>Réserve</s><b class="num">60 h</b></div>
+            <div><s>Complication</s><b>Seconde morte</b></div>
+          </div>
+        </article>
+
+        <article class="piece">
+          <div class="piece__fig"><span class="piece__ref">RÉF. 1934</span><span class="piece__ed">6 / AN</span>
+            <img src="assets/img/subdial.jpg" alt="Référence 1934 — quantième perpétuel" loading="lazy"></div>
+          <h3 class="piece__nm">Quantième Perpétuel <i>ISO·03</i></h3>
+          <div class="piece__spec">
+            <div><s>Boîtier</s><b class="num">40,0 mm</b></div>
+            <div><s>Réserve</s><b class="num">65 h</b></div>
+            <div><s>Correction</s><b class="num">2100</b></div>
+          </div>
+        </article>
+
+        <article class="piece">
+          <div class="piece__fig"><span class="piece__ref">RÉF. 1968</span><span class="piece__ed">3 / AN</span>
+            <img src="assets/img/mvt-gold.jpg" alt="Référence 1968 — tourbillon" loading="lazy"></div>
+          <h3 class="piece__nm">Tourbillon 60&Prime; <i>ISO·04</i></h3>
+          <div class="piece__spec">
+            <div><s>Boîtier</s><b class="num">40,5 mm</b></div>
+            <div><s>Réserve</s><b class="num">80 h</b></div>
+            <div><s>Cage</s><b class="num">0,41 g</b></div>
+          </div>
+        </article>
+
+        <article class="piece">
+          <div class="piece__fig"><span class="piece__ref">RÉF. 1997</span><span class="piece__ed">2 / AN</span>
+            <img src="assets/img/pocketwatch.jpg" alt="Référence 1997 — répétition minutes" loading="lazy"></div>
+          <h3 class="piece__nm">Répétition Minutes <i>ISO·05</i></h3>
+          <div class="piece__spec">
+            <div><s>Boîtier</s><b class="num">41,0 mm</b></div>
+            <div><s>Timbres</s><b class="num">2</b></div>
+            <div><s>Note</s><b class="num">A4 / F&sharp;5</b></div>
+          </div>
+        </article>
+
+        <article class="piece" style="width:clamp(250px,min(42svh,64vw),400px);align-self:center">
+          <h3 class="dsp" style="font-size:clamp(1.15rem,1.85vw,1.9rem);line-height:1.08;margin:0">Every piece leaves with the <em>name of the person</em> who regulated it.</h3>
+          <p class="body" style="margin:.9rem 0 0;font-size:.82rem">Not the maison. The régleur. On the certificate, and engraved inside the caseback where nobody will ever see it.</p>
+        </article>
+      </div>
+
+      <div class="col__foot">
+        <span class="lbl">Faites défiler — la collection avance latéralement</span>
+        <span class="col__prog"><i id="colProg"></i></span>
+        <span class="folio"><span id="colIdx">01</span> — 06</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     §07 · LA LOUPE
+     ====================================================================== -->
+<section id="loupe" data-ground="void" data-nav="light">
+  <div class="wrap">
+    <div class="head">
+      <span class="head__n">[ 06 ]</span>
+      <span class="head__t lbl">La loupe</span>
+      <span class="head__m lbl">Grossissement ×10 — déplacez le curseur</span>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(1.4rem,3vh,2.4rem)">
+    <div class="lp__stage" id="lpStage">
+      <img src="assets/img/hero-movement.jpg" alt="Finissage du calibre ISO·01 sous loupe" id="lpImg">
+      <div class="lp__x" id="lpX"></div>
+      <div class="lp__lens" id="lpLens"></div>
+      <div class="lp__hint lbl" id="lpHint">Déplacez le curseur sur la platine</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:1.4rem;flex-wrap:wrap;margin-top:1rem">
+      <p class="body" style="max-width:56ch;margin:0">A finisseur&rsquo;s whole argument happens below the threshold of the naked eye. <strong>Six of the marks below are named.</strong> Find them.</p>
+      <div class="lbl" style="text-align:right">Trouvés<br><span class="num" id="lpFound" style="font-size:1.9rem;font-family:var(--serif);letter-spacing:0">0</span> <span style="opacity:.5">/ 6</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     §08 · LES MÉTIERS
+     ====================================================================== -->
+<section id="metiers" data-ground="paper" data-nav="dark">
+  <div class="wrap">
+    <div class="head">
+      <span class="head__n">[ 07 ]</span>
+      <span class="head__t lbl">Les métiers</span>
+      <span class="head__m lbl">Quatre mains · onze personnes</span>
+    </div>
+
+    <div class="mt__grid">
+      <article class="mt rv">
+        <div class="mt__fig"><i>I</i><img src="assets/img/hands-part.jpg" alt="Anglage" loading="lazy"></div>
+        <div class="mt__hr"></div>
+        <h3>Anglage<em>the bevelled edge</em></h3>
+        <p>Every edge of every bridge is filed to 45° by hand, then polished with a boxwood peg. A single inward angle — a <b>rentrant</b> — cannot be cut by a machine. That is why they exist.</p>
+      </article>
+      <article class="mt rv rv-d1">
+        <div class="mt__fig"><i>II</i><img src="assets/img/mvt-engraved.jpg" alt="Perlage" loading="lazy"></div>
+        <div class="mt__hr"></div>
+        <h3>Perlage<em>the circular grain</em></h3>
+        <p>Overlapping circles laid across the mainplate, each one a rotating abrasive peg held for the same count. On a surface no owner will ever see, under the dial.</p>
+      </article>
+      <article class="mt rv rv-d2">
+        <div class="mt__fig"><i>III</i><img src="assets/img/guilloche.jpg" alt="Guillochage" loading="lazy"></div>
+        <div class="mt__hr"></div>
+        <h3>Guillochage<em>the engine turn</em></h3>
+        <p>A rose engine from 1904, turned by hand. The pattern is not printed or stamped — it is <b>cut</b>, and the depth of the cut is what catches the light at exactly one angle.</p>
+      </article>
+      <article class="mt rv rv-d3">
+        <div class="mt__fig"><i>IV</i><img src="assets/img/tweezers.jpg" alt="Réglage" loading="lazy"></div>
+        <div class="mt__hr"></div>
+        <h3>Réglage<em>the regulation</em></h3>
+        <p>Twenty-one days. Six positions. Two temperatures. The régleur moves mass at the rim in units of a few micrograms until the six rates converge. This is the job the house is named after.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     §09 · LA MAISON
+     ====================================================================== -->
+<section id="maison" data-ground="void" data-nav="light">
+  <div class="mz__bg"><img src="assets/img/valley.jpg" alt="La Vallée de Joux" loading="lazy"></div>
+  <div class="mz__in wrap">
+    <div class="head">
+      <span class="head__n">[ 08 ]</span>
+      <span class="head__t lbl">La maison</span>
+      <span class="head__m lbl">Le Brassus · 1 042 m</span>
+    </div>
+
+    <div class="mz__grid">
+      <div class="res rv" id="resGauge">
+        <div class="res__mid">
+          <div class="res__h num">72<u>H</u></div>
+          <span class="lbl">Réserve de marche</span>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="dsp dsp--s rv">A valley that is dark for four months and has produced more <em>complications</em> than anywhere else on earth.</h2>
+        <p class="body rv rv-d1" style="margin-top:1.2rem;max-width:54ch">The Vallée de Joux is a fault in the Jura at a thousand metres. It froze the farms out of work every winter, and the farmers, sitting in upstairs rooms with a north window, began making the small parts nobody else could make. <strong>The industry is an accident of bad weather and good light.</strong></p>
+        <div class="mz__facts rv rv-d2">
+          <div><s>1897</s><em>The first workshop, above a dairy in Le Brassus</em><b class="num">129 ans</b></div>
+          <div><s>Atelier</s><em>Régleurs, finisseurs, tourneurs</em><b class="num">11</b></div>
+          <div><s>Production</s><em>All references, all complications</em><b class="num">31 / an</b></div>
+          <div><s>Attente</s><em>From order to delivery</em><b class="num">26 mois</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mz__figs rv rv-d1">
+      <figure><img src="assets/img/lathe.jpg" alt="Tour à guillocher" loading="lazy"><figcaption>Le tour — 1904</figcaption></figure>
+      <figure><img src="assets/img/watchmaker.jpg" alt="Un régleur à l&rsquo;établi" loading="lazy"><figcaption>L&rsquo;établi — Le Brassus</figcaption></figure>
+      <figure><img src="assets/img/forest.jpg" alt="La forêt du Risoud" loading="lazy"><figcaption>Le Risoud — 1 042 m</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     §10 · RENDEZ-VOUS
+     ====================================================================== -->
+<section id="rendezvous" data-ground="paper" data-nav="dark">
+  <div class="wrap">
+    <div class="head">
+      <span class="head__n">[ 09 ]</span>
+      <span class="head__t lbl">Rendez-vous</span>
+      <span class="head__m lbl">Sur rendez-vous uniquement</span>
+    </div>
+
+    <div class="rv__grid">
+      <div>
+        <h2 class="dsp rv" style="font-size:clamp(2rem,5vw,4.4rem);margin-bottom:2rem">Come to the <em>valley</em>.</h2>
+        <form id="rvForm" novalidate>
+          <div class="fld"><label for="f1">Nom</label><input id="f1" name="nom" type="text" autocomplete="name" required></div>
+          <div class="fld"><label for="f2">Courriel</label><input id="f2" name="courriel" type="email" autocomplete="email" required></div>
+          <div class="fld"><label for="f3">Référence d&rsquo;intérêt</label>
+            <select id="f3" name="reference">
+              <option>ISO·01 — Origine</option>
+              <option>ISO·02 — Seconde Morte</option>
+              <option>ISO·03 — Quantième Perpétuel</option>
+              <option>ISO·04 — Tourbillon 60&Prime;</option>
+              <option>ISO·05 — Répétition Minutes</option>
+              <option>Une commande spéciale</option>
+            </select></div>
+          <div class="fld"><label for="f4">Message</label><textarea id="f4" name="message" rows="2"></textarea></div>
+          <button class="rv__send" type="submit"><span>Demander un rendez-vous</span></button>
+          <p class="rv__ok" id="rvOk">Reçu. Nous répondons à la main, en général sous huit jours.</p>
+        </form>
+      </div>
+
+      <aside class="rv__aside">
+        <div class="rv__map" id="rvMap"></div>
+        <div>
+          <span class="lbl">Atelier</span>
+          <p class="rv__addr" style="margin:.5rem 0 0">Rue de l&rsquo;Orbe 14<br>1348 Le Brassus<br>Vallée de Joux, Suisse</p>
+        </div>
+        <div>
+          <span class="lbl">Ouverture</span>
+          <p class="body" style="margin:.5rem 0 0">Mardi — vendredi, 09:00 – 17:00.<br>Fermé en août.<br><strong>Un seul visiteur à la fois.</strong></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer data-ground="void" data-nav="light">
+  <div class="wrap">
+    <h2 class="ft__word">ISOCHRONE</h2>
+    <div class="ft__grid">
+      <div class="ft__col"><span class="lbl">Maison</span>
+        <a href="#maison">La manufacture</a><a href="#metiers">Les métiers</a><a href="#calibre">Le calibre</a></div>
+      <div class="ft__col"><span class="lbl">Collection</span>
+        <a href="#collection">Les cinq références</a><a href="#spec">Spécification</a><a href="#echappement">L&rsquo;échappement</a></div>
+      <div class="ft__col"><span class="lbl">Service</span>
+        <a href="#rendezvous">Rendez-vous</a><a href="#rendezvous">Révision</a><a href="#rendezvous">Certificat</a></div>
+      <div class="ft__col"><span class="lbl">Atelier</span>
+        <a href="#rendezvous">Rue de l&rsquo;Orbe 14</a><a href="#rendezvous">1348 Le Brassus</a><a href="#rendezvous">+41 21 000 00 00</a></div>
+    </div>
+    <div class="ft__bot">
+      <span class="folio">ISOCHRONE © MCMXCVII — Vallée de Joux</span>
+      <div class="ft__clock"><span id="ftDial"></span>
+        <div><b class="num" id="ftTime">--:--:--</b>
+        <div class="folio" style="margin-top:.1rem">Heure locale — Le Brassus</div></div>
+      </div>
+      <span class="folio">Conçu et développé par Daci Scurtu</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================================
+   ISOCHRONE — engine
+   ----------------------------------------------------------------------------
+   Everything on this page is driven by ONE rAF loop and native scroll. There is
+   no scroll hijacking: the scrub values are lerped instead, which gives the
+   weight of smooth-scroll without taking the wheel away from the user.
+
+   The mechanism is not a loop of keyframes. It is the real kinematic chain of a
+   Swiss lever escapement:
+     · the balance is a harmonic oscillator, theta = A sin(2*pi*f*t)
+     · the fork tracks the impulse pin only while the balance is inside the
+       52-degree lift angle, and is banked hard the rest of the time
+     · the escape wheel indexes exactly one tooth per crossing of centre
+   which is why changing the amplitude changes the swing and NOT the period.
+   That is the whole thesis of the brand, so it had to actually be true.
+   ========================================================================== */
+(function () {
+'use strict';
+
+var NS = 'http://www.w3.org/2000/svg';
+var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var TAU = Math.PI * 2, D2R = Math.PI / 180, R2D = 180 / Math.PI;
+
+function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+function svg(vb) { var s = el('svg', { viewBox: vb, fill: 'none' }); s.setAttribute('aria-hidden', 'true'); return s; }
+function add(p) { for (var i = 1; i < arguments.length; i++) p.appendChild(arguments[i]); return p; }
+function q(s, r) { return (r || document).querySelector(s); }
+function qa(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function c01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function smooth(t) { return t * t * (3 - 2 * t); }
+function seg(p, a, b) { return c01((p - a) / (b - a)); }
+function fmt2(n) { return (n < 10 ? '0' : '') + n; }
+function grp(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+
+/* --------------------------------------------------------------------------
+   1 · GEOMETRY — every wheel on this page is generated, not drawn by hand.
+   ------------------------------------------------------------------------ */
+
+/* Club-tooth escape wheel. Steep locking face on the leading edge, a flat
+   crown (the "club") that delivers the impulse, then the back curve. */
+function escapeTeeth(R, n) {
+  /* What separates an escape wheel from a gear is ASYMMETRY. The tooth occupies
+     about a fifth of the pitch: a steep, almost radial locking face, a short
+     flat club that delivers the impulse, then a long scooped-out back that dips
+     BELOW the root circle. Draw the two sides the same length and you have
+     drawn a saw blade. */
+  var Rr = R * 0.855, st = TAU / n, d = [];
+  function P(r, a) { return (r * Math.cos(a)).toFixed(2) + ' ' + (r * Math.sin(a)).toFixed(2); }
+  for (var i = 0; i < n; i++) {
+    var a = i * st;
+    d.push((i ? 'L' : 'M') + P(Rr, a));
+    d.push('L' + P(R, a + st * 0.045));          /* locking corner — the tip the pallet holds */
+    d.push('L' + P(R * 0.994, a + st * 0.185));  /* impulse plane — the flat of the club      */
+    d.push('L' + P(R * 0.905, a + st * 0.215));  /* heel                                       */
+    d.push('Q' + P(R * 0.812, a + st * 0.62) + ' ' + P(Rr, a + st));   /* the scooped back    */
+  }
+  return d.join(' ') + ' Z';
+}
+
+/* A train wheel: trapezoid teeth on a pitch circle. */
+function wheelTeeth(R, n, h) {
+  var Rr = R - h, st = TAU / n, d = [];
+  function P(r, a) { return (r * Math.cos(a)).toFixed(2) + ' ' + (r * Math.sin(a)).toFixed(2); }
+  for (var i = 0; i < n; i++) {
+    var a = i * st;
+    d.push((i ? 'L' : 'M') + P(Rr, a));
+    d.push('L' + P(R, a + st * 0.20));
+    d.push('L' + P(R, a + st * 0.50));
+    d.push('L' + P(Rr, a + st * 0.70));
+    d.push('L' + P(Rr, a + st));
+  }
+  return d.join(' ') + ' Z';
+}
+
+/* Wheel crossings (the spokes an horloger pierces out of the blank). */
+function crossings(Ro, Ri, n, w) {
+  var d = [];
+  for (var i = 0; i < n; i++) {
+    var a = i * TAU / n, ca = Math.cos(a), sa = Math.sin(a);
+    var nx = -sa * w, ny = ca * w;
+    d.push('M' + (Ri * ca + nx).toFixed(1) + ' ' + (Ri * sa + ny).toFixed(1));
+    d.push('L' + (Ro * ca + nx).toFixed(1) + ' ' + (Ro * sa + ny).toFixed(1));
+    d.push('L' + (Ro * ca - nx).toFixed(1) + ' ' + (Ro * sa - ny).toFixed(1));
+    d.push('L' + (Ri * ca - nx).toFixed(1) + ' ' + (Ri * sa - ny).toFixed(1) + 'Z');
+  }
+  return d.join(' ');
+}
+
+/* Breguet-overcoil hairspring. The OUTER end is pinned to the stud and does
+   not move; the INNER end turns with the balance — so the spiral breathes,
+   which is exactly what a hairspring does and what you can see in a real one. */
+function hairspring(r0, r1, turns, phase) {
+  /* ⚠ Step by ARC LENGTH, not by a fixed count per turn. A flat count spends
+     the same number of points on the tight inner coils as on the outer one —
+     which is both wasteful and, at the size the hero draws this, visibly
+     faceted. Stepping on chord length gives a constant on-screen smoothness
+     for about half the points, and the callers cache the result so the string
+     is only rebuilt when the balance has actually moved. */
+  var SEG = 15, total = turns * TAU, a = 0, d = 'M', first = true, t, r, x, y, br = Math.sin(phase);
+  while (a <= total) {
+    t = a / total;
+    r = r0 + (r1 - r0) * t;
+    if (t > 0.855) r += (t - 0.855) / 0.145 * (r1 * 0.13);   /* the terminal curve lifts out */
+    r *= 1 + 0.035 * br * (1 - t);                           /* breathing */
+    var ang = a + phase * (1 - t) * 0.92;
+    x = r * Math.cos(ang); y = r * Math.sin(ang);
+    d += (first ? '' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1);
+    first = false;
+    a += Math.max(0.055, SEG / Math.max(r, 7));
+  }
+  return d;
+}
+
+/* The pallet fork ("l'ancre"). Pivot at the origin, horns toward +x. */
+var FORK_D =
+  'M 20 -12 L 150 -14 L 190 -27 L 197 -14 L 163 -6 L 163 6 L 197 14 L 190 27 L 150 14 L 20 12 ' +
+  'L -58 40 L -82 55 L -104 44 L -80 22 L -16 9 L -16 -9 L -80 -22 L -104 -44 L -82 -55 L -58 -40 Z';
+
+/* --------------------------------------------------------------------------
+   2 · THE MECHANISM — one renderer, used three times at three scales.
+   ------------------------------------------------------------------------ */
+function Mechanism(opt) {
+  var o = Object.assign({
+    vb: '80 90 880 520',
+    esc: { x: 250, y: 350, R: 118, n: 20 },
+    fork: { x: 455, y: 350, max: 8.6 },
+    bal: { x: 672, y: 350, R: 190, roller: 58 },
+    lift: 26,          /* half the 52 deg lift angle — the real spec */
+    guides: true,
+    balanceOnly: false,
+    fade: null,        /* {esc,fork,guide} opacities — the hero's left-to-right dissolve */
+    sw: 1.6
+  }, opt || {});
+
+  var s = svg(o.vb);
+  var root = el('g', {});
+  s.appendChild(root);
+  var STEEL = '#98A1AE', STEEL_D = '#59616D', BLEU = '#6D97DE', RUBY = '#A3243B', GILT = '#B08A4E';
+
+  /* ---- construction lines (the technical-drawing register) ---- */
+  if (o.guides) {
+    var g = el('g', { stroke: '#98A1AE', 'stroke-width': 0.7, opacity: 0.2 });
+    function cross(x, y, r) {
+      add(g, el('circle', { cx: x, cy: y, r: r, 'stroke-dasharray': '5 6' }));
+      add(g, el('path', { d: 'M' + (x - r - 16) + ' ' + y + 'H' + (x + r + 16) + 'M' + x + ' ' + (y - r - 16) + 'V' + (y + r + 16) }));
+    }
+    if (!o.balanceOnly) { cross(o.esc.x, o.esc.y, o.esc.R + 22); cross(o.fork.x, o.fork.y, 34); }
+    cross(o.bal.x, o.bal.y, o.bal.R + 22);
+    if (!o.balanceOnly) add(g, el('path', {
+      d: 'M' + o.esc.x + ' ' + o.esc.y + 'L' + o.fork.x + ' ' + o.fork.y + 'L' + o.bal.x + ' ' + o.bal.y,
+      'stroke-dasharray': '2 7'
+    }));
+    if (o.fade) g.setAttribute('opacity', o.fade.guide);
+    root.appendChild(g);
+  }
+
+  /* ---- escape wheel ---- */
+  var escG = null, escInner = null;
+  if (!o.balanceOnly) {
+    escG = el('g', { transform: 'translate(' + o.esc.x + ',' + o.esc.y + ')' });
+    escInner = el('g', {});
+    add(escInner,
+      el('path', { d: escapeTeeth(o.esc.R, o.esc.n), stroke: STEEL, 'stroke-width': o.sw * 0.9, 'stroke-linejoin': 'round', fill: 'rgba(152,161,174,.07)' }),
+      el('circle', { r: o.esc.R * 0.60, stroke: STEEL_D, 'stroke-width': o.sw * 0.5, opacity: 0.65 }),
+      el('path', { d: crossings(o.esc.R * 0.78, o.esc.R * 0.17, 5, o.esc.R * 0.021), stroke: STEEL_D, 'stroke-width': o.sw * 0.5, fill: 'rgba(152,161,174,.05)' }),
+      el('circle', { r: o.esc.R * 0.155, stroke: STEEL, 'stroke-width': o.sw * 0.6 })
+    );
+    add(escG, escInner, el('circle', { r: o.esc.R * 0.062, fill: RUBY }));
+    if (o.fade) escG.setAttribute('opacity', o.fade.esc);
+    root.appendChild(escG);
+  }
+
+  /* ---- pallet fork ---- */
+  var forkG = null;
+  if (!o.balanceOnly) {
+    var fk = o.fork.R || 1;
+    forkG = el('g', { transform: 'translate(' + o.fork.x + ',' + o.fork.y + ')' });
+    var fkIn = el('g', { id: 'fkIn' });
+    add(fkIn,
+      el('path', { d: FORK_D, stroke: STEEL, 'stroke-width': o.sw, 'stroke-linejoin': 'round', fill: 'rgba(14,16,19,.92)' }),
+      /* the two pallet stones — synthetic ruby, the only warm colour here */
+      el('path', { d: 'M -104 -50 l 22 -13 l 11 18 l -22 13 Z', fill: RUBY, opacity: 0.92 }),
+      el('path', { d: 'M -93 51 l -22 -13 l 11 -18 l 22 13 Z', fill: RUBY, opacity: 0.92 }),
+      el('circle', { r: 15, stroke: STEEL, 'stroke-width': o.sw * 0.8, fill: 'rgba(8,9,11,.5)' }),
+      el('circle', { r: 5.5, fill: RUBY })
+    );
+    forkG.appendChild(fkIn);
+    /* the banking pins — the fork is at REST against one of these for most of
+       every beat, which is the phase the panel calls "repos" */
+    add(forkG,
+      el('circle', { cx: 100, cy: -27, r: 4.6, fill: 'rgba(89,97,109,.35)', stroke: STEEL_D, 'stroke-width': o.sw * 0.7 }),
+      el('circle', { cx: 100, cy: 27, r: 4.6, fill: 'rgba(89,97,109,.35)', stroke: STEEL_D, 'stroke-width': o.sw * 0.7 }));
+    if (o.fade) forkG.setAttribute('opacity', o.fade.fork);
+    root.appendChild(forkG);
+    forkG._in = fkIn;
+  }
+
+  /* ---- balance + hairspring ---- */
+  var balG = el('g', { transform: 'translate(' + o.bal.x + ',' + o.bal.y + ')' });
+  /* the hairspring is FINE — a wire 0.03 mm thick. Draw it heavy and it reads
+     as a target, not a spring: many turns, hair stroke, well inside the rim. */
+  var hs = el('path', { stroke: BLEU, 'stroke-width': Math.max(0.55, o.sw * 0.40), fill: 'none', opacity: 0.62, 'stroke-linecap': 'round' });
+  var balIn = el('g', {});
+  var BR = o.bal.R;
+  add(balIn,
+    el('circle', { r: BR, stroke: STEEL, 'stroke-width': o.sw * 1.25, opacity: 0.9 }),
+    el('circle', { r: BR * 0.93, stroke: STEEL_D, 'stroke-width': o.sw * 0.5, opacity: 0.6 }),
+    el('path', { d: crossings(BR * 0.94, BR * 0.055, 3, BR * 0.013), stroke: STEEL_D, 'stroke-width': o.sw * 0.45, fill: 'rgba(152,161,174,.10)' })
+  );
+  /* four free-sprung inertia weights — the masselottes the regleur turns */
+  for (var mi = 0; mi < 4; mi++) {
+    var ma = mi * 90 * D2R + 45 * D2R;
+    add(balIn, el('circle', {
+      cx: (BR * 0.955 * Math.cos(ma)).toFixed(1), cy: (BR * 0.955 * Math.sin(ma)).toFixed(1),
+      r: BR * 0.062, stroke: BLEU, 'stroke-width': o.sw * 0.9, fill: 'rgba(109,151,222,.16)'
+    }));
+  }
+  /* the roller table + impulse jewel that talks to the fork */
+  add(balIn,
+    el('circle', { r: o.bal.roller, stroke: STEEL_D, 'stroke-width': o.sw * 0.7, fill: 'rgba(14,16,19,.40)' }),
+    el('circle', { r: o.bal.roller * 0.44, stroke: STEEL_D, 'stroke-width': o.sw * 0.4, opacity: 0.55 }),
+    /* the impulse jewel rides the EDGE of the roller table — it is the single
+       point of contact between the balance and the rest of the watch */
+    el('circle', { cx: -o.bal.roller * 0.82, cy: 0, r: Math.max(3.4, BR * 0.034), fill: RUBY })
+  );
+  add(balG, hs, balIn, el('circle', { r: Math.max(2.4, BR * 0.022), fill: GILT }));
+  root.appendChild(balG);
+
+  var lift = o.lift, lastHQ = null;
+  var api = {
+    node: s,
+    /* t = mechanism seconds · amp = amplitude in degrees · returns state */
+    draw: function (t, amp) {
+      var A = amp || 270;
+      var phase = t * 4 * TAU;                 /* 4 Hz — 28 800 A/h */
+      var th = A * Math.sin(phase);            /* balance angle, degrees */
+      var u = clamp(th / lift, -1, 1);         /* position inside the lift angle */
+      var k = Math.round(phase / Math.PI);     /* index of the nearest crossing */
+      var qv = u * (k % 2 === 0 ? 1 : -1);     /* -1 -> +1 through every crossing */
+      var teeth = k - 0.5 + qv / 2;            /* the escape wheel indexes ONE tooth per crossing */
+
+      balIn.setAttribute('transform', 'rotate(' + th.toFixed(2) + ')');
+      /* quantise the breath: 40 steps across the swing is far finer than the
+         eye resolves on a 0.7px spiral, and it turns a per-frame path rebuild
+         into an attribute write only when something changed */
+      var hq = Math.round(th / 8);
+      if (hq !== lastHQ) {
+        lastHQ = hq;
+        hs.setAttribute('d', hairspring(BR * 0.125, BR * 0.62, 9, hq * 8 * D2R * 0.26));
+      }
+
+      if (escInner) escInner.setAttribute('transform', 'rotate(' + (teeth * 360 / o.esc.n).toFixed(3) + ')');
+      if (forkG) forkG._in.setAttribute('transform', 'rotate(' + (-u * o.fork.max).toFixed(2) + ')');
+
+      var ph = 0, prog = (qv + 1) / 2;
+      if (Math.abs(th) < lift) ph = prog < 0.30 ? 1 : prog < 0.76 ? 2 : 3;
+      return { theta: th, beats: Math.floor(phase / Math.PI), phase: ph, amp: A };
+    }
+  };
+  return api;
+}
+
+/* --------------------------------------------------------------------------
+   3 · SCHEDULER — one loop, IntersectionObserver-gated, like everything else
+       on a page that has to hold 60fps on a laptop.
+   ------------------------------------------------------------------------ */
+var jobs = [], gates = [], obs = [];
+function every(fn) { jobs.push({ fn: fn, on: true }); return jobs[jobs.length - 1]; }
+/* ⚠⚠ HOLD THE OBSERVER. `new IntersectionObserver(...).observe(x)` with nothing
+   keeping a reference is collectable: it fires ONCE at registration and then
+   dies, which leaves every gated section frozen in whatever state it had at
+   page load — the calibre never assembles, the collection never slides, and the
+   hero keeps burning frames a whole document away. It survived at 1346x620 and
+   died at 1920x1080, which is exactly how a GC bug presents. */
+function gate(node, job, margin) {
+  if (!('IntersectionObserver' in window)) return;
+  job.on = false;
+  var o = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { job.on = e.isIntersecting; });
+  }, { rootMargin: (margin || '25%') + ' 0px' });
+  o.observe(node);
+  obs.push(o);
+  gates.push({ node: node, job: job, m: parseFloat(margin || '25') / 100 });
+}
+/* and a belt-and-braces sweep: cheap, and it means a section can never be
+   stuck off because an observer misfired */
+function sweepGates() {
+  for (var i = 0; i < gates.length; i++) {
+    var g = gates[i], r = g.node.getBoundingClientRect(), pad = vh * g.m;
+    g.job.on = (r.top - pad < vh) && (r.bottom + pad > 0);
+  }
+}
+var T0 = performance.now(), scrollY = 0, vh = innerHeight, vw = innerWidth;
+var sweepAt = 0;
+function loop(now) {
+  var t = (now - T0) / 1000;
+  scrollY = window.pageYOffset || document.documentElement.scrollTop;
+  if (now - sweepAt > 240) { sweepAt = now; sweepGates(); }
+  for (var i = 0; i < jobs.length; i++) {
+    if (!jobs[i].on) continue;
+    /* one bad frame in one section must not take the whole page's loop down */
+    try { jobs[i].fn(t, now); } catch (err) { jobs[i].on = false; jobs[i].err = err; }
+  }
+  requestAnimationFrame(loop);
+}
+addEventListener('resize', function () { vh = innerHeight; vw = innerWidth; measureAll(); }, { passive: true });
+var measurers = [];
+function measureAll() { measurers.forEach(function (m) { m(); }); }
+
+/* progress of a track element: 0 when its top hits the viewport top, 1 at the end of the pin */
+function trackP(node) {
+  var r = node.getBoundingClientRect();
+  return c01(-r.top / (node.offsetHeight - vh));
+}
+
+/* ==========================================================================
+   4 · LE REMONTAGE — the winding
+   ========================================================================== */
+(function wind() {
+  var w = q('#wind'); if (!w) return;
+  var arc = q('#windArc'), bg = q('#windArcBg'), hand = q('#windHand'),
+      hEl = q('#windH'), ticks = q('#windTicks');
+  var A0 = -220, A1 = 40;                         /* the reserve sector */
+  function pt(a, r) { a *= D2R; return [100 + r * Math.cos(a), 100 + r * Math.sin(a)]; }
+  function arcD(from, to, r) {
+    var a = pt(from, r), b = pt(to, r);
+    return 'M' + a[0].toFixed(2) + ' ' + a[1].toFixed(2) +
+      'A' + r + ' ' + r + ' 0 ' + (Math.abs(to - from) > 180 ? 1 : 0) + ' 1 ' + b[0].toFixed(2) + ' ' + b[1].toFixed(2);
+  }
+  bg.setAttribute('d', arcD(A0, A1, 74));
+  for (var i = 0; i <= 12; i++) {
+    var a = A0 + (A1 - A0) * i / 12, p1 = pt(a, 74), p2 = pt(a, i % 3 ? 68 : 62);
+    ticks.appendChild(el('line', { x1: p1[0].toFixed(1), y1: p1[1].toFixed(1), x2: p2[0].toFixed(1), y2: p2[1].toFixed(1) }));
+  }
+
+  var target = 0, shown = 0, done = false, started = 0;
+  /* ⚠ count only the EAGER plates. Everything below the fold is loading="lazy"
+     and will never resolve while the curtain is up — waiting on those is a
+     preloader that never finishes. */
+  var imgs = qa('img').filter(function (im) { return im.getAttribute('loading') !== 'lazy'; });
+  var loaded = 0;
+  imgs.forEach(function (im) {
+    if (im.complete) loaded++;
+    else { im.addEventListener('load', bump); im.addEventListener('error', bump); }
+    function bump() { loaded++; }
+  });
+
+  var MIN = 1.4, MAX = 2.6;                 /* a wind has a pace: 1.4s floor, 2.6s ceiling */
+  function raf(now) {
+    /* ⚠ time the wind from the FIRST FRAME, not from parse. The Google-Fonts
+       stylesheet is render-blocking, so rAF does not fire until it resolves —
+       measure from parse and the whole curtain runs on a clock that already
+       spent several seconds waiting for a font. */
+    if (!started) started = now;
+    var el2 = (now - started) / 1000;
+    var real = imgs.length ? loaded / imgs.length : 1;
+    target = Math.min(1, Math.max(el2 / MIN, real * (el2 / MIN)));
+    if (el2 > MAX) target = 1;
+    shown += (target - shown) * 0.16;
+    if (target >= 1 && shown > 0.992) shown = 1;
+    var a = A0 + (A1 - A0) * shown;
+    arc.setAttribute('d', arcD(A0, Math.max(A0 + 0.01, a), 74));
+    hand.setAttribute('transform', 'rotate(' + (a + 90).toFixed(2) + ' 100 100)');
+    hEl.textContent = Math.round(shown * 72);
+    if (shown === 1 && !done) {
+      done = true;
+      w.classList.add('lift');
+      setTimeout(function () {
+        w.classList.add('done');
+        document.body.classList.remove('locked');
+        var h = q('#depart'); if (h) h.classList.add('go');
+      }, 760);
+      return;
+    }
+    requestAnimationFrame(raf);
+  }
+  if (REDUCE) { w.classList.add('done'); q('#depart').classList.add('go'); }
+  else requestAnimationFrame(raf);
+})();
+
+/* ==========================================================================
+   5 · NAV / RAIL — the register crosses with the ground
+   ========================================================================== */
+(function chrome() {
+  var nav = q('#nav'), fill = q('#railFill'), rail = q('#rail'), ring = q('#markRing');
+  var zones = qa('[data-nav]');
+  var lastY = 0, cur = '';
+  every(function (t) {
+    var probe = 34, mode = 'light';
+    for (var i = 0; i < zones.length; i++) {
+      var r = zones[i].getBoundingClientRect();
+      if (r.top <= probe && r.bottom > probe) { mode = zones[i].getAttribute('data-nav'); break; }
+    }
+    if (mode !== cur) {
+      cur = mode;
+      var c = mode === 'dark' ? '#0A0B0D' : '#E4E1D8';
+      nav.style.setProperty('--nav-fg', c);
+      nav.style.color = c;
+      if (rail) rail.style.color = c;
+    }
+    var docH = document.documentElement.scrollHeight - vh;
+    var p = docH > 0 ? scrollY / docH : 0;
+    if (fill) fill.style.height = ((1 - p) * 100).toFixed(2) + '%';
+    if (ring) ring.style.transform = 'rotate(' + (t * 9).toFixed(1) + 'deg)';
+    /* hide the nav while scrolling down past the hero, bring it back on the way up */
+    if (scrollY > vh * 1.2 && scrollY > lastY + 4) nav.classList.add('hide');
+    else if (scrollY < lastY - 4 || scrollY < vh) nav.classList.remove('hide');
+    lastY = scrollY;
+  });
+})();
+
+/* ==========================================================================
+   6 · THE CLOCKS — a real 4 Hz movement steps the seconds hand in eighths.
+   ========================================================================== */
+(function clocks() {
+  var navC = q('#navClock'), beat = q('#navBeat'), ftT = q('#ftTime'), ftD = q('#ftDial');
+  var dial = null;
+  if (ftD) {
+    var s = svg('0 0 100 100');
+    var g = el('g', {});
+    add(g, el('circle', { cx: 50, cy: 50, r: 45, stroke: 'currentColor', 'stroke-width': 2.4, opacity: 0.34 }));
+    for (var i = 0; i < 12; i++) {
+      var a = i * 30 * D2R - Math.PI / 2;
+      add(g, el('line', {
+        x1: (50 + 39 * Math.cos(a)).toFixed(1), y1: (50 + 39 * Math.sin(a)).toFixed(1),
+        x2: (50 + 45 * Math.cos(a)).toFixed(1), y2: (50 + 45 * Math.sin(a)).toFixed(1),
+        stroke: 'currentColor', 'stroke-width': i % 3 ? 2 : 4, opacity: i % 3 ? 0.4 : 0.8
+      }));
+    }
+    var hh = el('line', { x1: 50, y1: 50, x2: 50, y2: 26, stroke: 'currentColor', 'stroke-width': 4.4, 'stroke-linecap': 'round' });
+    var mm = el('line', { x1: 50, y1: 50, x2: 50, y2: 14, stroke: 'currentColor', 'stroke-width': 3, 'stroke-linecap': 'round' });
+    var ss = el('line', { x1: 50, y1: 62, x2: 50, y2: 12, stroke: '#6D97DE', 'stroke-width': 1.8, 'stroke-linecap': 'round' });
+    add(g, hh, mm, ss, el('circle', { cx: 50, cy: 50, r: 3, fill: '#A3243B' }));
+    s.appendChild(g); ftD.appendChild(s);
+    dial = { hh: hh, mm: mm, ss: ss };
+  }
+  var j = every(function () {
+    var d = new Date();
+    var h = d.getHours(), m = d.getMinutes(), sec = d.getSeconds(), ms = d.getMilliseconds();
+    var txt = fmt2(h) + ':' + fmt2(m) + ':' + fmt2(sec);
+    if (navC) navC.textContent = txt;
+    if (ftT) ftT.textContent = txt;
+    if (beat) beat.classList.toggle('on', ((sec * 8 + Math.floor(ms / 125)) % 2) === 0);
+    if (dial) {
+      /* the seconds hand advances in eighths — the tell of a 4 Hz movement */
+      var s8 = sec + Math.floor(ms / 125) / 8;
+      dial.ss.setAttribute('transform', 'rotate(' + (s8 * 6).toFixed(2) + ' 50 50)');
+      dial.mm.setAttribute('transform', 'rotate(' + ((m + sec / 60) * 6).toFixed(2) + ' 50 50)');
+      dial.hh.setAttribute('transform', 'rotate(' + (((h % 12) + m / 60) * 30).toFixed(2) + ' 50 50)');
+    }
+  });
+})();
+
+/* ==========================================================================
+   7 · §01 — THE HERO. The mechanism is live, and its AMPLITUDE answers the
+       scroll: shake a watch and the balance swings wider. The period never
+       moves. That is the argument, made physically.
+   ========================================================================== */
+(function hero() {
+  var host = q('#heroMech'), word = q('#heroWord');
+  if (!host) return;
+
+  if (word) {
+    var txt = word.textContent.trim();
+    word.textContent = '';
+    txt.split('').forEach(function (ch, i) {
+      var sp = document.createElement('span');
+      sp.textContent = ch;
+      sp.style.animationDelay = (0.36 + i * 0.052) + 's';
+      word.appendChild(sp);
+    });
+  }
+
+  var mech = Mechanism({ fade: { esc: 0.26, fork: 0.52, guide: 0.10 } });
+  host.appendChild(mech.node);
+
+  var ampEl = q('#ampVal'), ampFill = q('#ampFill'), beatEl = q('#beatCount');
+  var amp = 270, ampT = 270, lastScroll = 0, shownBeats = -1;
+
+  addEventListener('scroll', function () {
+    var v = Math.abs(scrollY - lastScroll); lastScroll = scrollY;
+    ampT = Math.min(322, ampT + Math.min(v, 90) * 0.30);
+  }, { passive: true });
+
+  var job = every(function (t) {
+    ampT += (270 - ampT) * 0.020;                 /* it always returns to the consigne */
+    amp += (ampT - amp) * 0.10;
+    var st = mech.draw(t, amp);
+    if (ampEl) ampEl.textContent = Math.round(amp);
+    if (ampFill) ampFill.style.width = clamp((amp - 150) / 210 * 100, 4, 100).toFixed(1) + '%';
+    if (beatEl && st.beats !== shownBeats) { shownBeats = st.beats; beatEl.textContent = grp(st.beats); }
+    /* the whole mechanism drifts up and dissolves as the hero leaves */
+    var p = c01(scrollY / vh);
+    host.style.setProperty('--mechY', (-p * 16).toFixed(2) + 'vh');
+    host.style.setProperty('--mechS', (1 + p * 0.14).toFixed(3));
+    host.style.opacity = (1 - p * 1.05).toFixed(3);
+  });
+  gate(q('#depart'), job, '0%');
+  if (REDUCE) { mech.draw(0, 270); job.on = false; host.style.opacity = 1; }
+})();
+
+/* ==========================================================================
+   8 · §02 — LE MÊME. The statement inks in word by word on the scrub.
+   ========================================================================== */
+(function meme() {
+  var stmt = q('#memeStmt'); if (!stmt) return;
+  var words = [];
+  (function walk(node) {
+    [].slice.call(node.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        n.nodeValue.split(/(\s+)/).forEach(function (tok) {
+          if (!tok) return;
+          if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(tok)); return; }
+          var sp = document.createElement('span');
+          sp.className = 'w' + (node.classList && node.classList.contains('acc') ? ' acc' : '');
+          sp.textContent = tok; frag.appendChild(sp); words.push(sp);
+        });
+        node.replaceChild(frag, n);
+      } else if (n.nodeType === 1) walk(n);
+    });
+  })(stmt);
+
+  var job = every(function () {
+    var r = stmt.getBoundingClientRect();
+    var p = c01((vh * 0.84 - r.top) / (r.height + vh * 0.30));
+    var n = Math.round(p * (words.length + 3));
+    for (var i = 0; i < words.length; i++) words[i].classList.toggle('in', i < n);
+  });
+  gate(stmt, job, '40%');
+  if (REDUCE) { words.forEach(function (w) { w.classList.add('in'); }); job.on = false; }
+})();
+
+/* ==========================================================================
+   9 · §03 — LE CALIBRE. Nine plates in real 3D, exploded on the scrub,
+       orbitable by drag. Nothing here is an image.
+   ========================================================================== */
+(function calibre() {
+  var stage = q('#calStage'), rot = q('#calRot'), track = q('#calTrack'), pin = q('#calPin');
+  if (!stage) return;
+  var STEEL = '#98A1AE', STEEL_D = '#59616D', BLEU = '#6D97DE', RUBY = '#A3243B', GILT = '#B08A4E';
+  var VB = '-160 -160 320 320';
+
+  /* --- the caliber's own layout, one place, every plate reads from it --- */
+  var L = {
+    plate: 140,
+    barrel: { x: -48, y: -46, R: 56, n: 68 },
+    centre: { x: 12, y: 2, R: 40, n: 54 },
+    third: { x: 58, y: 36, R: 28, n: 42 },
+    fourth: { x: 36, y: 82, R: 24, n: 36 },
+    esc: { x: -14, y: 96, R: 18, n: 20 },
+    fork: { x: -58, y: 82 },
+    bal: { x: -86, y: 34, R: 44 }
+  };
+
+  function jewel(g, x, y, r) {
+    add(g, el('circle', { cx: x, cy: y, r: r + 2.6, stroke: STEEL, 'stroke-width': 0.9, opacity: 0.7 }));
+    add(g, el('circle', { cx: x, cy: y, r: r, fill: RUBY, opacity: 0.9 }));
+  }
+  function screw(g, x, y, r) {
+    add(g, el('circle', { cx: x, cy: y, r: r, stroke: BLEU, 'stroke-width': 1, fill: 'rgba(109,151,222,.2)' }));
+    add(g, el('line', { x1: x - r * 0.7, y1: y - r * 0.7, x2: x + r * 0.7, y2: y + r * 0.7, stroke: BLEU, 'stroke-width': 0.9 }));
+  }
+  function wheelAt(g, w, colour, teethColour) {
+    var wg = el('g', { transform: 'translate(' + w.x + ',' + w.y + ')' });
+    add(wg,
+      el('path', { d: wheelTeeth(w.R, w.n, w.R * 0.10), stroke: teethColour || colour, 'stroke-width': 1.05, fill: 'rgba(176,138,78,.07)' }),
+      el('path', { d: crossings(w.R * 0.80, w.R * 0.20, 5, w.R * 0.055), stroke: colour, 'stroke-width': 0.9, fill: 'rgba(176,138,78,.05)' }),
+      el('circle', { r: w.R * 0.17, stroke: colour, 'stroke-width': 1 }),
+      el('circle', { r: 2.1, fill: colour })
+    );
+    g.appendChild(wg);
+    return wg;
+  }
+  /* a bridge is a thick round-capped stroke through its anchor points, with a
+     second, brighter pass for the anglage — the hand-filed 45 deg edge */
+  function bridge(g, d, w) {
+    add(g, el('path', { d: d, stroke: '#0C0E12', 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.62 }));
+    add(g, el('path', { d: d, stroke: STEEL_D, 'stroke-width': w - 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.20 }));
+    add(g, el('path', { d: d, stroke: STEEL, 'stroke-width': 1.15, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.9, fill: 'none' }));
+  }
+
+  var PARTS = [
+    { fr: 'Platine', en: 'mainplate', z: 0, build: function (g) {
+        add(g, el('circle', { r: L.plate, stroke: STEEL, 'stroke-width': 1.2, opacity: 0.72, fill: 'rgba(152,161,174,.05)' }));
+        add(g, el('circle', { r: L.plate - 7, stroke: STEEL_D, 'stroke-width': 0.7, opacity: 0.6 }));
+        /* perlage — circular graining, on a face nobody ever sees */
+        var pg = el('g', { stroke: STEEL, 'stroke-width': 0.45, opacity: 0.26 });
+        for (var ry = -134; ry <= 134; ry += 10.5) for (var rx = -134; rx <= 134; rx += 10.5)
+          if (rx * rx + ry * ry < (L.plate - 10) * (L.plate - 10))
+            add(pg, el('circle', { cx: rx.toFixed(1), cy: ry.toFixed(1), r: 6.8 }));
+        g.appendChild(pg);
+        [L.barrel, L.centre, L.third, L.fourth, L.esc].forEach(function (w) { jewel(g, w.x, w.y, 3.4); });
+        jewel(g, L.fork.x, L.fork.y, 2.8); jewel(g, L.bal.x, L.bal.y, 4.2);
+        [[0, -128], [110, 62], [-110, 66], [128, -34], [-128, -40]].forEach(function (p) { screw(g, p[0], p[1], 5); });
+        add(g, el('path', { d: 'M -134 6 A 134 134 0 0 1 -120 -58', stroke: BLEU, 'stroke-width': 2.2, opacity: 0.55 }));
+      } },
+    { fr: 'Barillet', en: 'mainspring barrel', z: 1, build: function (g) {
+        var b = L.barrel;
+        var bg = el('g', { transform: 'translate(' + b.x + ',' + b.y + ')' });
+        add(bg, el('path', { d: wheelTeeth(b.R, b.n, b.R * 0.075), stroke: GILT, 'stroke-width': 1.1, fill: 'rgba(176,138,78,.10)' }));
+        /* the mainspring itself: 9 coils of blued steel */
+        var d = 'M', N = 420;
+        for (var i = 0; i <= N; i++) {
+          var t = i / N, r = 9 + (b.R - 20) * t, a = t * 9 * TAU;
+          d += (i ? 'L' : '') + (r * Math.cos(a)).toFixed(2) + ' ' + (r * Math.sin(a)).toFixed(2);
+        }
+        add(bg, el('path', { d: d, stroke: BLEU, 'stroke-width': 0.8, opacity: 0.72 }));
+        add(bg, el('circle', { r: 9, stroke: STEEL, 'stroke-width': 1.2, fill: 'rgba(8,9,11,.6)' }));
+        g.appendChild(bg);
+      } },
+    { fr: 'Rouage', en: 'going train', z: 2, build: function (g) {
+        wheelAt(g, L.centre, GILT); wheelAt(g, L.third, GILT); wheelAt(g, L.fourth, GILT);
+        add(g, el('path', {
+          d: 'M' + L.barrel.x + ' ' + L.barrel.y + 'L' + L.centre.x + ' ' + L.centre.y +
+             'L' + L.third.x + ' ' + L.third.y + 'L' + L.fourth.x + ' ' + L.fourth.y + 'L' + L.esc.x + ' ' + L.esc.y,
+          stroke: STEEL, 'stroke-width': 0.6, 'stroke-dasharray': '2 5', opacity: 0.5
+        }));
+      } },
+    { fr: 'Roue d’échappement', en: 'escape wheel', z: 3, build: function (g) {
+        /* ⚠ placement and rotation must be SEPARATE groups. Putting both on one
+           node and steering it with `transform-origin` is what threw this wheel
+           ~140px clear of the mainplate: Chrome applies transform-origin to the
+           SVG transform attribute too, so the rotation dragged the translation
+           with it. The balance nests them and has always been right. */
+        var e = L.esc;
+        var eg = el('g', { transform: 'translate(' + e.x + ',' + e.y + ')' });   /* where it sits  */
+        var spin = el('g', {});                                                  /* how it turns   */
+        add(spin,
+          el('path', { d: escapeTeeth(e.R, e.n), stroke: STEEL, 'stroke-width': 1.1, 'stroke-linejoin': 'round', fill: 'rgba(152,161,174,.10)' }),
+          el('path', { d: crossings(e.R * 0.58, e.R * 0.20, 6, e.R * 0.06), stroke: STEEL_D, 'stroke-width': 0.8 })
+        );
+        eg.appendChild(spin);
+        add(eg, el('circle', { r: 2, fill: RUBY }));
+        g.appendChild(eg);
+        g._spin = spin;
+      } },
+    { fr: 'Ancre', en: 'pallet fork', z: 4, build: function (g) {
+        var f = el('g', { transform: 'translate(' + L.fork.x + ',' + L.fork.y + ') rotate(-118) scale(.235)' });
+        add(f,
+          el('path', { d: FORK_D, stroke: STEEL, 'stroke-width': 5.6, 'stroke-linejoin': 'round', fill: 'rgba(152,161,174,.14)' }),
+          el('path', { d: 'M -104 -50 l 22 -13 l 11 18 l -22 13 Z', fill: RUBY }),
+          el('path', { d: 'M -93 51 l -22 -13 l 11 -18 l 22 13 Z', fill: RUBY }),
+          el('circle', { r: 16, stroke: STEEL, 'stroke-width': 5, fill: 'rgba(8,9,11,.6)' })
+        );
+        g.appendChild(f);
+      } },
+    { fr: 'Balancier spiral', en: 'balance & hairspring', z: 5, build: function (g) {
+        var b = L.bal, bg = el('g', { transform: 'translate(' + b.x + ',' + b.y + ')' });
+        var hsp = el('path', { d: hairspring(7, b.R * 0.78, 5.2, 0), stroke: BLEU, 'stroke-width': 0.75, opacity: 0.95 });
+        var inner = el('g', {});
+        add(inner,
+          el('circle', { r: b.R, stroke: STEEL, 'stroke-width': 1.7 }),
+          el('circle', { r: b.R * 0.9, stroke: STEEL_D, 'stroke-width': 0.6, opacity: 0.7 }),
+          el('path', { d: crossings(b.R * 0.92, 5, 3, 1.5), stroke: STEEL, 'stroke-width': 0.85 })
+        );
+        for (var i = 0; i < 4; i++) {
+          var a = (i * 90 + 45) * D2R;
+          add(inner, el('circle', { cx: (b.R * 0.95 * Math.cos(a)).toFixed(1), cy: (b.R * 0.95 * Math.sin(a)).toFixed(1), r: 3, stroke: BLEU, 'stroke-width': 1, fill: 'rgba(109,151,222,.2)' }));
+        }
+        add(bg, hsp, inner, el('circle', { r: 2.4, fill: GILT }));
+        g.appendChild(bg);
+        g._bal = inner; g._hs = hsp; g._R = b.R;
+      } },
+    { fr: 'Pont de barillet', en: 'barrel bridge', z: 6, build: function (g) {
+        bridge(g, 'M -104 -96 L -30 -84 L 34 -46 L 62 -8', 46);
+        screw(g, -104, -96, 5); screw(g, 60, -6, 5);
+      } },
+    { fr: 'Pont de rouage', en: 'train bridge', z: 7, build: function (g) {
+        bridge(g, 'M 84 20 L 52 62 L 6 92 L -34 104', 34);
+        screw(g, 84, 20, 4.4); screw(g, -34, 104, 4.4);
+      } },
+    { fr: 'Coq', en: 'balance cock', z: 8, build: function (g) {
+        bridge(g, 'M -132 88 L -108 56 L -86 34', 30);
+        add(g, el('circle', { cx: L.bal.x, cy: L.bal.y, r: 8, stroke: STEEL, 'stroke-width': 1.4, fill: 'rgba(8,9,11,.7)' }));
+        jewel(g, L.bal.x, L.bal.y, 3.6);
+        screw(g, -132, 88, 4.6);
+        /* the raquette-free stud that holds the hairspring's outer end */
+        add(g, el('circle', { cx: -110, cy: 60, r: 3.2, fill: BLEU, opacity: 0.85 }));
+      } }
+  ];
+
+  var layers = PARTS.map(function (p) {
+    var d = document.createElement('div');
+    d.className = 'cal__layer';
+    var s = svg(VB); var g = el('g', {});
+    p.build(g); s.appendChild(g);
+    d.appendChild(s);
+    rot.appendChild(d);
+    p.node = d; p.g = g;
+    return p;
+  });
+
+  /* labels live outside the 3D box so they never inherit the rotation */
+  var tags = PARTS.map(function (p, i) {
+    var t = document.createElement('div');
+    t.className = 'cal__tag';
+    t.innerHTML = '<i></i><b>' + p.fr + '</b><s>' + p.en + '</s>';
+    stage.appendChild(t);
+    return t;
+  });
+
+  var partEl = q('#calPart'), stateEl = q('#calStateLbl');
+  /* ⚠ nine plates exploded along Z become a very TALL object once the stack is
+     tilted 58 deg — on a 620px window it ran clean off both ends. The stack is
+     therefore scaled down while it is apart and zooms in as it assembles, which
+     also happens to be the better move. */
+  var GAP = 0.20;                       /* fraction of the stage width between plates */
+  var Z_OUT = 0.74, Z_IN = 1.52;        /* stage scale, exploded -> assembled       */
+  /* ⚠ exploding along Z ALONE makes a tall thin column, and the only dimension a
+     620px window is short of is height. The plates therefore cascade: mostly
+     along the real assembly axis, partly across the plate plane, which spends
+     the width the page has to spare. Both offsets go to zero together, so the
+     assembled state is still a true stack. */
+  /* portrait screens have height and no width; landscape screens the reverse —
+     so the cascade leans along whichever axis the viewport actually has */
+  function steps() {
+    return (vw / vh) < 1.05 ? { z: 0.95, x: 0.55 } : { z: 0.40, x: 1.55 };
+  }
+  var rx = 66, rz = -22, drx = 66, drz = -22, dragging = false, held = false, px = 0, py = 0;
+  var wrap = stage.parentNode;
+  /* ⚠ Size the stage from the row it is actually IN, in JS. Every CSS attempt
+     at this (height:100% + aspect-ratio, min(92vw,860px), a per-breakpoint
+     override) fitted one viewport and broke another, because a square box in a
+     `1fr` grid row has no single correct CSS answer. One measurement does. */
+  function fitStage() {
+    var side = Math.max(180, Math.min(wrap.clientWidth, wrap.clientHeight));
+    stage.style.width = side + 'px';
+    stage.style.height = side + 'px';
+  }
+  measurers.push(fitStage);
+  fitStage(); addEventListener('load', fitStage); setTimeout(fitStage, 500);
+
+  function down(e) {
+    /* hand the camera over to the visitor on first touch, from wherever the
+       scroll had it — otherwise the view snaps */
+    if (!held) { held = true; drx = rx; drz = rz; }
+    dragging = true; stage.classList.add('drag');
+    px = (e.touches ? e.touches[0].clientX : e.clientX);
+    py = (e.touches ? e.touches[0].clientY : e.clientY);
+  }
+  function move(e) {
+    if (!dragging) return;
+    var x = (e.touches ? e.touches[0].clientX : e.clientX);
+    var y = (e.touches ? e.touches[0].clientY : e.clientY);
+    drz += (x - px) * 0.36; drx = clamp(drx - (y - py) * 0.30, 12, 86);
+    px = x; py = y;
+    if (e.cancelable && e.touches) e.preventDefault();
+  }
+  function up() { dragging = false; stage.classList.remove('drag'); }
+  stage.addEventListener('mousedown', down); addEventListener('mousemove', move); addEventListener('mouseup', up);
+  stage.addEventListener('touchstart', down, { passive: true });
+  stage.addEventListener('touchmove', move, { passive: false });
+  addEventListener('touchend', up);
+
+  var shownPart = -1;
+  var job = every(function (t) {
+    var p = REDUCE ? 1 : trackP(track);
+    /* 0 .. .12 hold exploded · .12 .. .88 assemble one plate at a time · tail holds */
+    var asm = seg(p, 0.10, 0.86);
+    var W = stage.getBoundingClientRect().width || 480;
+    var spread = (1 - smooth(asm)) * W * GAP;
+
+    /* until the visitor drags, the camera tips down as the calibre comes
+       together: a steep plan view to lay the plates out, a lower one to
+       present the finished movement */
+    var tRx = held ? drx : 66 + (46 - 66) * smooth(asm);
+    var tRz = held ? drz : -22;
+    rx += (tRx - rx) * 0.12; rz += (tRz - rz) * 0.12;
+    var ST = steps(), Z_STEP = ST.z, X_STEP = ST.x;
+    /* ⚠ THE FIT IS MEASURED, NOT ASSUMED. Nine plates cascading inside a 3D box
+       have an extent that depends on the tilt, the spread AND the zoom; picking
+       a zoom by hand fitted 1346x620 and ran off the sides of a phone and a
+       tablet. Work out what the drawing is about to need and clamp. */
+    var rr = rx * D2R, zr = rz * D2R;
+    var plateW = W * 0.875, plateH = plateW * Math.abs(Math.cos(rr));
+    var exW = 8 * spread * X_STEP * Math.abs(Math.cos(zr));
+    var exH = 8 * spread * (Z_STEP * Math.abs(Math.sin(rr))
+                          + X_STEP * Math.abs(Math.sin(zr)) * Math.abs(Math.cos(rr)));
+    var aw = wrap.clientWidth || vw, ah = wrap.clientHeight || vh;
+    var kMax = Math.min(aw * 0.88 / Math.max(1, plateW + exW),
+                        ah * 0.86 / Math.max(1, plateH + exH));
+    var k = Math.min(Z_OUT + (Z_IN - Z_OUT) * smooth(asm), kMax);
+    rot.style.transform = 'scale(' + k.toFixed(3) + ') rotateX(' + rx.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg)';
+
+    var focus = clamp(Math.floor(asm * 9.4), 0, 8), pend = null;
+    for (var i = 0; i < layers.length; i++) {
+      var L2 = layers[i];
+      var z = (i - 4) * spread * Z_STEP;
+      var xo = (i - 4) * spread * X_STEP;
+      /* each plate lands in turn, bottom-up */
+      var own = c01((asm * 9.4) - i);
+      var lift = (1 - smooth(own)) * spread * 0.35;
+      L2.node.style.transform = 'translate3d(' + xo.toFixed(1) + 'px,0,' + (z + lift).toFixed(1) + 'px)';
+      L2.node.style.opacity = (0.50 + 0.50 * (asm < 0.02 ? 1 : (i <= focus + 0.6 ? 1 : 0.40))).toFixed(2);
+
+      var tag = tags[i], on = (i === focus && asm > 0.03 && asm < 0.995);
+      tag.classList.toggle('on', on);
+      if (on) pend = { tag: tag, node: L2.node };
+    }
+    /* one rect read per frame, for the focused plate only — the projection maths
+       disagreed with the browser, and the browser is the one that is right */
+    if (pend) {
+      var sr = stage.getBoundingClientRect(), lr = pend.node.getBoundingClientRect();
+      pend.tag.style.left = (lr.right - sr.left - lr.width * 0.16).toFixed(0) + 'px';
+      pend.tag.style.top = (lr.top - sr.top + lr.height * 0.42).toFixed(0) + 'px';
+      pend.tag.style.transform = 'translateY(-50%)';
+    }
+    if (focus !== shownPart) {
+      shownPart = focus;
+      if (partEl) partEl.textContent = fmt2(focus + 1);
+    }
+    if (stateEl) stateEl.textContent = asm > 0.97
+      ? 'Assemblé — 218 composants · glissez pour tourner'
+      : (asm < 0.04 ? 'Éclaté — faites défiler pour assembler · glissez pour tourner'
+                    : 'Assemblage — ' + Math.round(asm * 100) + '%');
+
+    /* the escape wheel and the balance keep running inside the exploded view */
+    var bal = layers[5], escL = layers[3];
+    if (bal && bal._bal) {
+      var th = 270 * Math.sin(t * 4 * TAU);
+      bal._bal.setAttribute('transform', 'rotate(' + th.toFixed(1) + ')');
+      bal._hs.setAttribute('d', hairspring(7, bal._R * 0.78, 5.2, th * D2R * 0.30));
+    }
+    if (escL && escL.g && escL.g._spin)
+      escL.g._spin.setAttribute('transform', 'rotate(' + ((t * 8 * 18) % 360).toFixed(1) + ')');
+  });
+  gate(track, job, '4%');
+  if (REDUCE) { job.fn(0); job.on = false; }
+})();
+
+/* ==========================================================================
+   10 · §04 — SPÉCIFICATION. A plan-view technical drawing that draws itself.
+   ========================================================================== */
+(function spec() {
+  var host = q('#specDraw'); if (!host) return;
+  var STEEL = 'rgba(10,11,13,.62)', HAIR = 'rgba(10,11,13,.24)', BLEU = '#2B4C9B', RUBY = '#A3243B';
+  var s = svg('-190 -180 380 350');
+  var g = el('g', {});
+  var R = 140;
+
+  /* the plate, its bridges and its wheels — the same layout as §03 */
+  add(g, el('circle', { r: R, stroke: STEEL, 'stroke-width': 1.4 }));
+  add(g, el('circle', { r: R - 8, stroke: HAIR, 'stroke-width': 0.7, 'stroke-dasharray': '4 5' }));
+
+  /* cotes de Geneve, drawn properly here because at this size they read */
+  var cotes = el('g', { stroke: HAIR, 'stroke-width': 0.8, opacity: 0.85 });
+  for (var i = -R; i <= R; i += 11) {
+    var half = Math.sqrt(Math.max(0, R * R - i * i));
+    add(cotes, el('path', { d: 'M' + (-half + 6).toFixed(1) + ' ' + i + ' Q 0 ' + (i - 7) + ' ' + (half - 6).toFixed(1) + ' ' + i }));
+  }
+  g.appendChild(cotes);
+
+  var W = [{ x: -48, y: -46, R: 56, n: 68 }, { x: 12, y: 2, R: 40, n: 54 },
+           { x: 58, y: 36, R: 28, n: 42 }, { x: 36, y: 82, R: 24, n: 36 }, { x: -14, y: 96, R: 18, n: 20 }];
+  W.forEach(function (w, k) {
+    var wg = el('g', { transform: 'translate(' + w.x + ',' + w.y + ')' });
+    add(wg, el('path', { d: k === 4 ? escapeTeeth(w.R, w.n) : wheelTeeth(w.R, w.n, w.R * 0.09), stroke: STEEL, 'stroke-width': 0.85 }));
+    add(wg, el('path', { d: crossings(w.R * 0.78, w.R * 0.2, 5, w.R * 0.05), stroke: HAIR, 'stroke-width': 0.7 }));
+    add(wg, el('circle', { r: 1.8, fill: RUBY }));
+    /* centre crosshair, the way a plan is dimensioned */
+    add(wg, el('path', { d: 'M' + (-w.R - 10) + ' 0 H' + (w.R + 10) + 'M0 ' + (-w.R - 10) + ' V' + (w.R + 10), stroke: BLEU, 'stroke-width': 0.5, opacity: 0.5, 'stroke-dasharray': '9 3 2 3' }));
+    g.appendChild(wg);
+  });
+  var bal = { x: -86, y: 34, R: 44 };
+  add(g, el('circle', { cx: bal.x, cy: bal.y, r: bal.R, stroke: STEEL, 'stroke-width': 1.2 }));
+  add(g, el('path', { d: hairspring(6, bal.R * 0.76, 5.2, 0), stroke: BLEU, 'stroke-width': 0.6, opacity: 0.8, transform: 'translate(' + bal.x + ',' + bal.y + ')' }));
+
+  /* dimensions */
+  function dim(x1, y1, x2, y2, label, off) {
+    var dg = el('g', { stroke: BLEU, 'stroke-width': 0.7 });
+    add(dg, el('path', { d: 'M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 }));
+    var ah = 4;
+    add(dg, el('path', { d: 'M' + x1 + ' ' + y1 + 'l' + (x2 > x1 ? ah : (x2 < x1 ? -ah : ah)) + ' ' + (y2 > y1 ? ah : -ah) + 'M' + x1 + ' ' + y1 + 'l' + (x2 > x1 ? ah : -ah) + ' ' + (y2 > y1 ? -ah : ah) }));
+    add(dg, el('path', { d: 'M' + x2 + ' ' + y2 + 'l' + (x2 > x1 ? -ah : ah) + ' ' + ah + 'M' + x2 + ' ' + y2 + 'l' + (x2 > x1 ? -ah : ah) + ' ' + (-ah) }));
+    var tx = el('text', {
+      x: ((x1 + x2) / 2).toFixed(1), y: ((y1 + y2) / 2 + (off || -7)).toFixed(1),
+      fill: BLEU, 'text-anchor': 'middle', stroke: 'none'
+    });
+    tx.setAttribute('style', 'font-family:var(--sans);font-size:9px;font-weight:600;letter-spacing:.12em');
+    tx.textContent = label;
+    add(dg, tx);
+    g.appendChild(dg);
+  }
+  add(g, el('path', { d: 'M-140 -160 V-152 M140 -160 V-152', stroke: BLEU, 'stroke-width': 0.7 }));
+  add(g, el('path', { d: 'M-140 -140 V-158 M140 -140 V-158', stroke: HAIR, 'stroke-width': 0.5 }));
+  dim(-140, -156, 140, -156, 'Ø 30,60 mm');
+  add(g, el('path', { d: 'M150 -46 H168 M150 -20 H168', stroke: HAIR, 'stroke-width': 0.5 }));
+  dim(163, -46, 163, -20, '', 0);
+  (function () {
+    var t = el('text', { x: 172, y: -29, fill: BLEU, stroke: 'none' });
+    t.setAttribute('style', 'font-family:var(--sans);font-size:9px;font-weight:600;letter-spacing:.12em');
+    t.textContent = '5,85'; g.appendChild(t);
+  })();
+
+  /* 31 jewels, drawn where they actually are */
+  [[-48, -46], [12, 2], [58, 36], [36, 82], [-14, 96], [-58, 82], [-86, 34],
+   [-118, -14], [96, -70], [-6, -122], [120, 8]].forEach(function (p) {
+    add(g, el('circle', { cx: p[0], cy: p[1], r: 3.1, fill: RUBY, opacity: 0.85 }));
+  });
+
+  s.appendChild(g);
+  host.appendChild(s);
+
+  /* draw-on: every stroke on the plan writes itself once, when it arrives */
+  if (!REDUCE) {
+    var paths = qa('path,circle', s);
+    paths.forEach(function (p) {
+      var len = 0;
+      try { len = p.getTotalLength ? p.getTotalLength() : 0; } catch (e) { len = 0; }
+      if (!len || len > 8000) return;
+      p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+      p.style.transition = 'stroke-dashoffset 1.5s cubic-bezier(.22,.61,.36,1)';
+    });
+    new IntersectionObserver(function (es, ob) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        paths.forEach(function (p, i) {
+          setTimeout(function () { p.style.strokeDashoffset = 0; }, Math.min(i * 7, 1400));
+        });
+        ob.disconnect();
+      });
+    }, { threshold: 0.18 }).observe(host);
+  }
+})();
+
+/* ==========================================================================
+   11 · §05 — L'ÉCHAPPEMENT. The same mechanism, slowed to any speed, with
+        the four phases named as they happen.
+   ========================================================================== */
+(function escapement() {
+  var view = q('#escView'); if (!view) return;
+  var mech = Mechanism({
+    vb: '90 130 830 440',
+    esc: { x: 250, y: 350, R: 118, n: 20 },
+    fork: { x: 455, y: 350, max: 8.6 },
+    bal: { x: 672, y: 350, R: 176, roller: 58 },
+    guides: true, sw: 1.7
+  });
+  view.appendChild(mech.node);
+
+  /* fixed callouts sitting over the three organs */
+  [['Roue d’échappement', 'escape wheel', 26, 12],
+   ['Ancre', 'pallet fork', 46, 76],
+   ['Balancier', 'balance wheel', 74, 10]].forEach(function (c) {
+    var d = document.createElement('div');
+    d.className = 'esc__call on';
+    d.style.left = c[2] + '%'; d.style.top = c[3] + '%';
+    d.innerHTML = '<b>' + c[0] + '</b><s>' + c[1] + '</s>';
+    view.appendChild(d);
+  });
+
+  var spd = q('#escSpeed'), spdV = q('#escSpeedVal'),
+      ampI = q('#escAmp'), ampV = q('#escAmpVal'), phases = qa('#escPhases div');
+  var mt = 0, last = null, shownPh = -1;
+
+  function rate() {
+    var v = spd ? +spd.value / 100 : 1;
+    return Math.pow(120, v - 1);              /* 1:120 .. 1:1, logarithmic */
+  }
+  function showRate() {
+    var r = rate();
+    if (spdV) spdV.textContent = r > 0.985 ? 'temps réel' : '1 : ' + Math.round(1 / r);
+  }
+  if (spd) spd.addEventListener('input', showRate);
+  if (ampI) ampI.addEventListener('input', function () { if (ampV) ampV.textContent = ampI.value; });
+  showRate();
+
+  var job = every(function (t, now) {
+    if (last === null) last = now;
+    var dt = Math.min((now - last) / 1000, 0.05); last = now;
+    mt += dt * rate();
+    var st = mech.draw(mt, ampI ? +ampI.value : 270);
+    if (st.phase !== shownPh) {
+      shownPh = st.phase;
+      phases.forEach(function (p) { p.classList.toggle('on', +p.getAttribute('data-ph') === st.phase); });
+    }
+  });
+  gate(view, job, '0%');
+  if (REDUCE) { mech.draw(0.031, 270); job.on = false; }
+})();
+
+/* ==========================================================================
+   12 · §05a — LA PREUVE. Two balances, two amplitudes, one period. The
+        counter is the point: after thousands of beats they have not drifted.
+   ========================================================================== */
+(function proof() {
+  var a = q('#proofA'), b = q('#proofB'); if (!a || !b) return;
+  function bal(amp) {
+    var m = Mechanism({
+      vb: '520 170 360 360',
+      bal: { x: 700, y: 350, R: 150, roller: 46 },
+      balanceOnly: true, guides: true, sw: 1.7
+    });
+    return { m: m, amp: amp };
+  }
+  var A = bal(205), B = bal(315);
+  a.appendChild(A.m.node); b.appendChild(B.m.node);
+  var cEl = q('#proofCount'), dEl = q('#proofDelta');
+  var shown = -1;
+  var job = every(function (t) {
+    var sa = A.m.draw(t, A.amp), sb = B.m.draw(t, B.amp);
+    if (sa.beats !== shown) {
+      shown = sa.beats;
+      if (cEl) cEl.textContent = grp(sa.beats);
+      /* the two are computed independently — the delta is the real number */
+      if (dEl) dEl.textContent = (Math.abs(sa.beats - sb.beats) / 8).toFixed(3).replace('.', ',') + ' s';
+    }
+  });
+  gate(a.parentNode.parentNode, job, '0%');
+  if (REDUCE) { A.m.draw(0.031, 205); B.m.draw(0.031, 315); job.on = false; }
+})();
+
+/* ==========================================================================
+   13 · §06 — LA COLLECTION, sideways.
+   ========================================================================== */
+(function collection() {
+  var track = q('#colTrack'), strip = q('#colStrip'), prog = q('#colProg'), idx = q('#colIdx');
+  if (!track || !strip) return;
+  var span = 0, shownI = -1, x = 0, xT = 0;
+  function m() { span = Math.max(0, strip.scrollWidth - strip.clientWidth + 24); }
+  measurers.push(m); m();
+  setTimeout(m, 400); addEventListener('load', m);
+
+  var job = every(function () {
+    var p = REDUCE ? 0 : trackP(track);
+    xT = -span * c01((p - 0.04) / 0.90);
+    x += (xT - x) * 0.14;
+    strip.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+    if (prog) prog.style.width = (c01((p - 0.04) / 0.90) * 100).toFixed(1) + '%';
+    var cards = strip.children, mid = innerWidth / 2, best = 0, bd = 1e9;
+    for (var i = 0; i < cards.length; i++) {
+      var r = cards[i].getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid);
+      cards[i].classList.toggle('near', d < r.width * 0.62);
+      if (d < bd) { bd = d; best = i; }
+    }
+    if (best !== shownI) { shownI = best; if (idx) idx.textContent = fmt2(best + 1); }
+  });
+  gate(track, job, '4%');
+  if (REDUCE) job.on = false;
+})();
+
+/* ==========================================================================
+   14 · §07 — LA LOUPE. A real 10x magnifier, and six named marks to find.
+   ========================================================================== */
+(function loupe() {
+  var stage = q('#lpStage'), img = q('#lpImg'), lens = q('#lpLens'), xh = q('#lpX'), foundEl = q('#lpFound');
+  if (!stage || !img) return;
+  var Z = 3.4, LENS = 300;
+  var MARKS = [
+    { x: 0.500, y: 0.100, fr: 'Rubis', en: 'jewel bearing' },
+    { x: 0.845, y: 0.235, fr: 'Vis bleuie', en: 'thermally blued screw' },
+    { x: 0.300, y: 0.215, fr: 'Côtes de Genève', en: 'striping' },
+    { x: 0.430, y: 0.530, fr: 'Roue de grande moyenne', en: 'centre wheel' },
+    { x: 0.740, y: 0.620, fr: 'Roue d’échappement', en: 'escape wheel' },
+    { x: 0.265, y: 0.520, fr: 'Chaton', en: 'jewel setting' }
+  ];
+  var found = 0;
+  var pins = MARKS.map(function (mk) {
+    var d = document.createElement('div');
+    d.className = 'lp__pin';
+    d.style.left = (mk.x * 100) + '%'; d.style.top = (mk.y * 100) + '%';
+    d.innerHTML = '<i></i><span class="lp__cap"><b>' + mk.fr + '</b><s>' + mk.en + '</s></span>';
+    stage.appendChild(d); mk.el = d; mk.hit = false;
+    return d;
+  });
+
+  function size() {
+    LENS = clamp(Math.round(stage.clientWidth * 0.24), 150, 330);
+    lens.style.setProperty('--lens', LENS + 'px');
+    stage.style.setProperty('--lensR', (LENS / 2) + 'px');
+  }
+  measurers.push(size); size(); addEventListener('load', size);
+
+  function at(cx, cy) {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    lens.style.left = cx + 'px'; lens.style.top = cy + 'px';
+    lens.style.backgroundImage = 'url("' + img.getAttribute('src') + '")';
+    lens.style.backgroundSize = (w * Z) + 'px ' + (h * Z) + 'px';
+    lens.style.backgroundPosition = (-(cx * Z - LENS / 2)) + 'px ' + (-(cy * Z - LENS / 2)) + 'px';
+    stage.style.setProperty('--mx', cx + 'px'); stage.style.setProperty('--my', cy + 'px');
+    MARKS.forEach(function (mk) {
+      var d = Math.hypot(mk.x * w - cx, mk.y * h - cy);
+      var on = d < LENS * 0.44;
+      mk.el.classList.toggle('hit', on);
+      if (on && !mk.hit) { mk.hit = true; found++; if (foundEl) foundEl.textContent = found; }
+    });
+  }
+  stage.addEventListener('pointerenter', function () { stage.classList.add('live'); });
+  stage.addEventListener('pointerleave', function () { stage.classList.remove('live'); });
+  stage.addEventListener('pointermove', function (e) {
+    var r = stage.getBoundingClientRect();
+    stage.classList.add('live');
+    at(e.clientX - r.left, e.clientY - r.top);
+  });
+  /* touch and reduced motion get a slow automatic sweep instead of a cursor */
+  var touch = matchMedia('(hover: none)').matches;
+  if (touch || REDUCE) {
+    stage.classList.add('live');
+    var j = every(function (t) {
+      var w = stage.clientWidth, h = stage.clientHeight;
+      at(w * (0.5 + 0.34 * Math.cos(t * 0.42)), h * (0.5 + 0.30 * Math.sin(t * 0.63)));
+    });
+    gate(stage, j, '5%');
+  }
+})();
+
+/* ==========================================================================
+   15 · §09 — the reserve gauge + the valley map
+   ========================================================================== */
+(function reserve() {
+  var host = q('#resGauge'); if (!host) return;
+  var s = svg('0 0 300 300'), g = el('g', {});
+  var A0 = -216, A1 = 36, R = 128;
+  function pt(a, r) { a *= D2R; return [150 + r * Math.cos(a), 150 + r * Math.sin(a)]; }
+  function arcD(f, t, r) {
+    var a = pt(f, r), b = pt(t, r);
+    return 'M' + a[0].toFixed(2) + ' ' + a[1].toFixed(2) + 'A' + r + ' ' + r + ' 0 ' + (Math.abs(t - f) > 180 ? 1 : 0) + ' 1 ' + b[0].toFixed(2) + ' ' + b[1].toFixed(2);
+  }
+  add(g, el('circle', { cx: 150, cy: 150, r: R + 16, stroke: 'rgba(228,225,216,.12)', 'stroke-width': 1 }));
+  add(g, el('path', { d: arcD(A0, A1, R), stroke: 'rgba(228,225,216,.18)', 'stroke-width': 2 }));
+  for (var i = 0; i <= 12; i++) {
+    var a = A0 + (A1 - A0) * i / 12, p1 = pt(a, R), p2 = pt(a, i % 3 ? R - 9 : R - 18);
+    add(g, el('line', { x1: p1[0].toFixed(1), y1: p1[1].toFixed(1), x2: p2[0].toFixed(1), y2: p2[1].toFixed(1), stroke: 'rgba(228,225,216,.5)', 'stroke-width': i % 3 ? 1 : 2 }));
+    if (i % 3 === 0) {
+      var lp = pt(a, R + 30);
+      var tx = el('text', { x: lp[0].toFixed(1), y: (lp[1] + 4).toFixed(1), fill: 'rgba(228,225,216,.55)', 'text-anchor': 'middle', stroke: 'none' });
+      tx.setAttribute('style', 'font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.1em');
+      tx.textContent = String(i * 6); add(g, tx);
+    }
+  }
+  var live = el('path', { d: arcD(A0, A0 + 0.01, R), stroke: '#6D97DE', 'stroke-width': 4 });
+  var hand = el('line', { x1: 150, y1: 150, x2: 150, y2: 44, stroke: '#E4E1D8', 'stroke-width': 2.2, 'stroke-linecap': 'round' });
+  add(g, live, hand, el('circle', { cx: 150, cy: 150, r: 5, fill: '#A3243B' }));
+  s.appendChild(g); host.appendChild(s);
+
+  var shown = 0;
+  var job = every(function () {
+    var r = host.getBoundingClientRect();
+    var p = c01((vh * 0.86 - r.top) / (r.height * 0.9 + vh * 0.24));
+    shown += (p - shown) * 0.09;
+    var a = A0 + (A1 - A0) * shown;
+    live.setAttribute('d', arcD(A0, Math.max(A0 + 0.01, a), R));
+    hand.setAttribute('transform', 'rotate(' + (a + 90).toFixed(2) + ' 150 150)');
+  });
+  gate(host, job, '25%');
+  if (REDUCE) { live.setAttribute('d', arcD(A0, A1, R)); hand.setAttribute('transform', 'rotate(' + (A1 + 90) + ' 150 150)'); job.on = false; }
+})();
+
+(function map() {
+  var host = q('#rvMap'); if (!host) return;
+  var s = svg('0 0 400 300'), g = el('g', {});
+  var INK = 'rgba(10,11,13,.5)', HAIR = 'rgba(10,11,13,.18)', BLEU = '#2B4C9B';
+  /* contours of the valley floor, then the Lac de Joux, then the town mark */
+  for (var k = 0; k < 7; k++) {
+    var o = k * 13;
+    add(g, el('path', {
+      d: 'M' + (-20 + o * 0.4) + ' ' + (250 - o * 0.9) + ' C 90 ' + (188 - o) + ', 150 ' + (232 - o) + ', 232 ' + (150 - o) +
+         ' S 350 ' + (86 - o) + ', 430 ' + (44 - o),
+      stroke: HAIR, 'stroke-width': k === 0 ? 1.1 : 0.7
+    }));
+  }
+  add(g, el('path', {
+    d: 'M 96 206 C 132 176, 186 158, 236 126 C 262 110, 282 100, 300 96 C 292 112, 268 128, 240 146 C 190 178, 140 200, 108 216 Z',
+    fill: 'rgba(43,76,155,.16)', stroke: BLEU, 'stroke-width': 1
+  }));
+  var tx = el('text', { x: 200, y: 176, fill: BLEU, stroke: 'none', 'text-anchor': 'middle', opacity: '.8' });
+  tx.setAttribute('style', 'font-family:var(--serif);font-style:italic;font-size:13px');
+  tx.textContent = 'Lac de Joux'; add(g, tx);
+  add(g, el('path', { d: 'M 168 232 H 208 M 188 212 V 252', stroke: BLEU, 'stroke-width': 1 }));
+  add(g, el('circle', { cx: 188, cy: 232, r: 6, stroke: BLEU, 'stroke-width': 1.4, fill: 'rgba(43,76,155,.2)' }));
+  var t2 = el('text', { x: 202, y: 258, fill: INK, stroke: 'none' });
+  t2.setAttribute('style', 'font-family:var(--sans);font-size:9px;font-weight:600;letter-spacing:.2em');
+  t2.textContent = 'LE BRASSUS · 1 042 M'; add(g, t2);
+  s.appendChild(g); host.appendChild(s);
+})();
+
+/* ==========================================================================
+   16 · reveals, form, anchors
+   ========================================================================== */
+(function reveals() {
+  var els = qa('.rv');
+  if (!('IntersectionObserver' in window) || REDUCE) { els.forEach(function (e) { e.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); } });
+    }, { threshold: 0.25 });
+    qa('.mt').forEach(function (e) { io2.observe(e); });
+  }
+})();
+
+(function form() {
+  var f = q('#rvForm'), ok = q('#rvOk'); if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = false;
+    ['f1', 'f2'].forEach(function (id) {
+      var i = q('#' + id);
+      if (!i.value.trim() || (id === 'f2' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value))) {
+        bad = true; i.parentNode.style.borderBottomColor = '#A3243B';
+      } else i.parentNode.style.borderBottomColor = '';
+    });
+    if (bad) return;
+    ok.classList.add('on'); f.querySelector('button').style.opacity = '.4';
+  });
+})();
+
+(function menu() {
+  var b = q('#burger'), t = q('#burgerTxt'), m = q('#menu');
+  if (!b) return;
+  function set(on) {
+    document.body.classList.toggle('menu', on);
+    b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    m.setAttribute('aria-hidden', on ? 'false' : 'true');
+    if (t) t.textContent = on ? 'Fermer' : 'Index';
+  }
+  b.addEventListener('click', function () { set(!document.body.classList.contains('menu')); });
+  qa('a', m).forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
+
+qa('a[href^="#"]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    var t = document.getElementById(a.getAttribute('href').slice(1));
+    if (!t) return;
+    e.preventDefault();
+    window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 4, behavior: REDUCE ? 'auto' : 'smooth' });
+  });
+});
+
+requestAnimationFrame(loop);
+
+/* a small debug surface, the way every other project of mine carries one */
+window.ISO = { jobs: jobs, gates: gates, Mechanism: Mechanism, reduce: REDUCE };
+})();
+</script>
+
+</body>
+</html>
