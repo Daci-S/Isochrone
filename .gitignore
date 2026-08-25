@@ -1,0 +1,5 @@
+assets/_preopt/
+assets/_unused/
+node_modules/
+.DS_Store
+capture/
